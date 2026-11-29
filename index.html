@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Iceshreem's Midnight Café — Opening Soon</title>
+  <meta name="description" content="Table for Two — Reserved. Happy 23rd Birthday, Shreee. Grand Opening: 12th December at 10:30 PM." />
+  <meta name="theme-color" content="#141110" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Iceshreem's Midnight Café — Opening Soon" />
+  <meta property="og:description" content="Happy 23rd Birthday, Shreee ✨ Table for Two — Reserved. Grand Opening: 12th December • 10:30 PM." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --espresso: #141110;
+      --espresso-elevated: #1c1715;
+      --glass-bg: rgba(31, 24, 21, 0.62);
+      --glass-bg-strong: rgba(36, 28, 24, 0.78);
+      --cream: #FAF5EE;
+      --cream-soft: rgba(250, 245, 238, 0.74);
+      --cream-muted: rgba(250, 245, 238, 0.48);
+      --gold: #D4AF37;
+      --gold-light: #F2D98D;
+      --gold-dim: rgba(212, 175, 55, 0.26);
+      --gold-glow: rgba(212, 175, 55, 0.16);
+      --pink: #F48FB1;
+      --pink-soft: rgba(244, 143, 177, 0.15);
+      --pink-dim: rgba(244, 143, 177, 0.32);
+      --font-serif: 'Didot', 'Bodoni MT', 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--espresso);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--espresso);
+      color: var(--cream);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    /* Atmospheric Midnight Lighting & Subtle Grain */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 72%),
+        radial-gradient(ellipse 65% 40% at 88% 36%, rgba(244, 143, 177, 0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 42% at 15% 78%, rgba(212, 175, 55, 0.08) 0%, transparent 68%),
+        radial-gradient(ellipse 90% 50% at 50% 105%, rgba(244, 143, 177, 0.06) 0%, transparent 70%),
+        linear-gradient(180deg, #171311 0%, #141110 42%, #110e0d 100%);
+    }
+
+    .ambient-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Main Layout */
+    .page-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 472px;
+      margin: 0 auto;
+      padding:
+        calc(32px + env(safe-area-inset-top, 0px))
+        20px
+        calc(56px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeRise 0.85s var(--ease-out) forwards;
+    }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.16s; }
+    .reveal-3 { animation-delay: 0.28s; }
+    .reveal-4 { animation-delay: 0.4s; }
+    .reveal-5 { animation-delay: 0.52s; }
+
+    @keyframes fadeRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shared Glassmorphic Surface */
+    .glass-panel {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(250, 245, 238, 0.08);
+      box-shadow:
+        0 18px 42px -18px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(250, 245, 238, 0.08);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Ornament Divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px auto 0;
+      width: 100%;
+      max-width: 220px;
+      opacity: 0.75;
+    }
+
+    .ornament-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.65);
+    }
+
+    /* 1. Top VIP Header */
+    .vip-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 8px;
+    }
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(244, 143, 177, 0.08));
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.12),
+        inset 0 1px 0 rgba(242, 217, 141, 0.25);
+    }
+
+    .cafe-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 8.8vw, 2.95rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+      color: var(--cream);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .cafe-subtitle {
+      margin: 0;
+      max-width: 340px;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--cream-soft);
+      font-weight: 400;
+    }
+
+    .cafe-subtitle strong {
+      color: var(--pink);
+      font-weight: 500;
+    }
+
+    /* 2. Countdown Timer */
+    .countdown-card {
+      position: relative;
+      padding: 24px 18px 22px;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11), transparent 62%),
+        var(--glass-bg);
+    }
+
+    .countdown-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      margin: 0 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .countdown-eyebrow::before,
+    .countdown-eyebrow::after {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.4);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 4px;
+      margin: 0 auto;
+    }
+
+    .timer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 4px 10px;
+      border-radius: 14px;
+      background: rgba(20, 17, 16, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      box-shadow: inset 0 1px 0 rgba(242, 217, 141, 0.08);
+      min-width: 0;
+    }
+
+    .timer-value {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--gold-light);
+      text-shadow:
+        0 0 16px rgba(212, 175, 55, 0.42),
+        0 0 34px rgba(212, 175, 55, 0.18);
+      transition: transform 0.22s var(--ease-out), opacity 0.22s ease;
+    }
+
+    .timer-value.tick {
+      transform: scale(1.06);
+    }
+
+    .timer-label {
+      margin-top: 7px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      font-weight: 600;
+    }
+
+    .timer-sep {
+      font-size: clamp(1.2rem, 5vw, 1.65rem);
+      font-weight: 300;
+      color: rgba(212, 175, 55, 0.55);
+      transform: translateY(-9px);
+      user-select: none;
+    }
+
+    .countdown-caption {
+      margin: 18px 0 0;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      color: var(--cream-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .countdown-caption .dot-accent {
+      color: var(--pink);
+    }
+
+    /* Celebratory Open State */
+    .doors-open-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 4px;
+      animation: fadeRise 0.7s var(--ease-out) forwards;
+    }
+
+    .doors-open-panel.active {
+      display: flex;
+    }
+
+    .open-icon-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24), rgba(244, 143, 177, 0.1));
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.3);
+    }
+
+    .doors-open-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 5.5vw, 1.72rem);
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--gold-light);
+      text-shadow: 0 0 22px rgba(212, 175, 55, 0.36);
+    }
+
+    .doors-open-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink);
+      font-weight: 600;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--cream);
+    }
+
+    /* 3. Blurred Sneak Peek Locked Menu */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dish-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      position: relative;
+      padding: 16px 16px 15px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 245, 238, 0.08);
+      box-shadow:
+        0 10px 26px -14px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(250, 245, 238, 0.06);
+      transition:
+        transform 0.22s var(--ease-out),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .dish-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(212, 175, 55, 0.06) 0%, transparent 45%, rgba(244, 143, 177, 0.04) 100%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .dish-card:hover,
+    .dish-card:focus-visible {
+      outline: none;
+      border-color: rgba(212, 175, 55, 0.34);
+      background: rgba(38, 29, 25, 0.72);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 30px -14px rgba(0, 0, 0, 0.75),
+        0 0 20px rgba(212, 175, 55, 0.08);
+    }
+
+    .dish-card:hover::before,
+    .dish-card:focus-visible::before {
+      opacity: 1;
+    }
+
+    .dish-card:active {
+      transform: scale(0.985);
+    }
+
+    .dish-card.shaking {
+      animation: lockShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: rgba(244, 143, 177, 0.45);
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-6px) rotate(-0.6deg); }
+      36% { transform: translateX(6px) rotate(0.6deg); }
+      54% { transform: translateX(-4px) rotate(-0.4deg); }
+      72% { transform: translateX(4px) rotate(0.4deg); }
+      88% { transform: translateX(-2px); }
+    }
+
+    .dish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dish-heading-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .dish-index {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .dish-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.07rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--cream);
+    }
+
+    .locked-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.18);
+    }
+
+    .dish-card.shaking .locked-pill {
+      box-shadow: 0 0 18px rgba(244, 143, 177, 0.35);
+      border-color: rgba(244, 143, 177, 0.52);
+    }
+
+    .dish-redacted-wrap {
+      position: relative;
+      margin-top: 10px;
+      padding-left: 24px;
+    }
+
+    .dish-redacted {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--cream-soft);
+      filter: blur(5.2px);
+      opacity: 0.65;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+
+    .dish-hint-overlay {
+      position: absolute;
+      inset: 0;
+      padding-left: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .tap-peek-tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250, 245, 238, 0.4);
+      background: rgba(20, 17, 16, 0.62);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 245, 238, 0.08);
+    }
+
+    /* 4. Interactive "Annoy the Chef" Mini-Toy */
+    .chef-toy-card {
+      padding: 22px 18px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(244, 143, 177, 0.09), transparent 62%),
+        var(--glass-bg);
+      border: 1px solid rgba(244, 143, 177, 0.22);
+    }
+
+    .chef-toy-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .chef-toy-sub {
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--cream-muted);
+    }
+
+    .annoy-btn-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .annoy-btn {
+      width: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      border-radius: var(--radius-pill);
+      padding: 15px 18px;
+      font-family: var(--font-sans);
+      font-size: clamp(0.85rem, 3.8vw, 0.96rem);
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #141110;
+      background: linear-gradient(135deg, #F3DC96 0%, #D4AF37 52%, #E8B0BE 100%);
+      box-shadow:
+        0 10px 26px -8px rgba(212, 175, 55, 0.42),
+        0 0 0 1px rgba(250, 245, 238, 0.14) inset;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.16s var(--ease-out), box-shadow 0.22s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .annoy-btn:hover {
+      filter: brightness(1.05);
+      box-shadow:
+        0 14px 32px -8px rgba(212, 175, 55, 0.52),
+        0 0 0 1px rgba(250, 245, 238, 0.22) inset;
+    }
+
+    .annoy-btn:active {
+      transform: scale(0.965);
+      box-shadow: 0 4px 14px -4px rgba(212, 175, 55, 0.35);
+    }
+
+    .annoy-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    .bell-icon {
+      display: inline-block;
+      font-size: 1.12rem;
+      transform-origin: top center;
+    }
+
+    .bell-icon.ringing {
+      animation: bellRing 0.52s ease-in-out;
+    }
+
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0deg); }
+      18% { transform: rotate(22deg); }
+      36% { transform: rotate(-19deg); }
+      54% { transform: rotate(14deg); }
+      72% { transform: rotate(-10deg); }
+      88% { transform: rotate(5deg); }
+    }
+
+    .distraction-counter {
+      margin: 14px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 17, 16, 0.55);
+      border: 1px solid rgba(250, 245, 238, 0.08);
+      font-size: 0.82rem;
+      color: var(--cream-soft);
+    }
+
+    .distraction-counter strong {
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      transition: transform 0.2s var(--ease-out);
+      display: inline-block;
+    }
+
+    .distraction-counter strong.bump {
+      transform: scale(1.28);
+    }
+
+    .chef-response-box {
+      margin-top: 15px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(20, 17, 16, 0.66);
+      border: 1px solid rgba(244, 143, 177, 0.28);
+      text-align: left;
+      display: none;
+      position: relative;
+    }
+
+    .chef-response-box.visible {
+      display: block;
+      animation: popIn 0.34s var(--ease-out) forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chef-response-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .chef-response-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--cream);
+    }
+
+    /* Floating Mini-Burst Particle from Annoy Button */
+    .spark-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 14px;
+      animation: sparkFloat 0.85s var(--ease-out) forwards;
+    }
+
+    @keyframes sparkFloat {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.15);
+      }
+    }
+
+    /* 5. Final Tease Box — Course #23 */
+    .final-tease-card {
+      width: 100%;
+      text-align: center;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      padding: 26px 20px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14), transparent 68%),
+        linear-gradient(180deg, rgba(33, 26, 22, 0.84) 0%, rgba(22, 18, 16, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      animation: goldenBreath 4.6s ease-in-out infinite;
+      transition: transform 0.22s var(--ease-out);
+      overflow: hidden;
+    }
+
+    .final-tease-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: calc(var(--radius-lg) - 5px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      pointer-events: none;
+    }
+
+    .final-tease-card:active {
+      transform: scale(0.985);
+    }
+
+    .final-tease-card:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    @keyframes goldenBreath {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(212, 175, 55, 0.16),
+          0 16px 36px -14px rgba(0, 0, 0, 0.78),
+          inset 0 0 18px rgba(212, 175, 55, 0.06);
+        border-color: rgba(212, 175, 55, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 38px rgba(212, 175, 55, 0.34),
+          0 18px 42px -12px rgba(0, 0, 0, 0.82),
+          inset 0 0 28px rgba(212, 175, 55, 0.14);
+        border-color: rgba(242, 217, 141, 0.82);
+      }
+    }
+
+    .final-tease-label {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 4.6vw, 1.32rem);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.32);
+    }
+
+    .final-tease-sub {
+      margin: 10px auto 0;
+      max-width: 300px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--cream-soft);
+    }
+
+    .final-tease-card.unlocked {
+      border-color: rgba(244, 143, 177, 0.65);
+    }
+
+    /* Footer */
+    .cafe-footer {
+      text-align: center;
+      padding-top: 4px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .cafe-footer span {
+      color: var(--pink);
+    }
+
+    /* Playful Toast Notification */
+    .toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 24px);
+      z-index: 60;
+      width: calc(100% - 32px);
+      max-width: 410px;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.32s var(--ease-out), opacity 0.28s ease;
+    }
+
+    .toast-region.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-bubble {
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: rgba(26, 20, 18, 0.94);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(212, 175, 55, 0.16);
+      color: var(--cream);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Small phone adjustments */
+    @media (max-width: 360px) {
+      .page-shell {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 24px;
+      }
+      .timer-unit {
+        padding: 10px 2px 8px;
+      }
+      .dish-card {
+        padding: 14px 13px;
+      }
+      .dish-redacted-wrap {
+        padding-left: 0;
+      }
+      .dish-hint-overlay {
+        padding-left: 0;
+      }
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- 1. Top VIP Header -->
+    <header class="vip-header reveal reveal-1">
+      <div class="vip-badge">HAPPY 23RD BIRTHDAY, SHREEE ✨</div>
+      <h1 class="cafe-title">Iceshreem's<br />Midnight Café</h1>
+      <p class="cafe-subtitle">
+        <strong>Table for Two — Reserved.</strong> Doors are currently locked while the Head Chef survives exams.
+      </p>
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond"></span>
+        <span class="ornament-line"></span>
+      </div>
+    </header>
+
+    <!-- 2. Live Countdown Timer -->
+    <section class="glass-panel countdown-card reveal reveal-2" aria-label="Grand Opening Countdown">
+      <div id="countdown-active">
+        <p class="countdown-eyebrow">Velvet Rope Lifts In</p>
+        <div class="timer-grid" role="timer" aria-live="off">
+          <div class="timer-unit">
+            <span class="timer-value" id="cd-days">00</span>
+            <span class="timer-label">Days</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="cd-hours">00</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="cd-mins">00</span>
+            <span class="timer-label">Mins</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="cd-secs">00</span>
+            <span class="timer-label">Secs</span>
+          </div>
+        </div>
+        <p class="countdown-caption">
+          <span>Grand Opening: 12th December</span>
+          <span class="dot-accent" aria-hidden="true">•</span>
+          <span>10:30 PM</span>
+        </p>
+      </div>
+
+      <div id="doors-open-state" class="doors-open-panel" aria-live="polite">
+        <div class="open-icon-ring" aria-hidden="true">🗝️</div>
+        <h2 class="doors-open-title">The Doors Are Open! Check WhatsApp for your VIP key ✨</h2>
+        <p class="doors-open-sub">Happy 23rd Birthday, Shreee — your midnight table awaits.</p>
+      </div>
+    </section>
+
+    <!-- 3. Blurred "Sneak Peek" Locked Menu -->
+    <section class="reveal reveal-3" aria-labelledby="menu-heading">
+      <div class="section-header">
+        <span class="section-kicker">Private Velvet Tasting</span>
+        <h2 class="section-title" id="menu-heading">Tonight's Tasting Menu (Sneak Peek)</h2>
+      </div>
+
+      <div class="menu-list" id="menu-list">
+        <button type="button" class="dish-card" data-dish="Second-Thing-After-Birth Sundae">
+          <div class="dish-top">
+            <div class="dish-heading-wrap">
+              <span class="dish-index">01</span>
+              <h3 class="dish-name">Second-Thing-After-Birth Sundae</h3>
+            </div>
+            <span class="locked-pill">🔒 LOCKED</span>
+          </div>
+          <div class="dish-redacted-wrap">
+            <p class="dish-redacted" aria-hidden="true">
+              Triple-scoop midnight strawberry cream swirled with caramelized gold leaf and secret birthday memories.
+            </p>
+            <div class="dish-hint-overlay" aria-hidden="true">
+              <span class="tap-peek-tag">Redacted</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dish-card" data-dish="Auto-Rickshaw Espress-Oops">
+          <div class="dish-top">
+            <div class="dish-heading-wrap">
+              <span class="dish-index">02</span>
+              <h3 class="dish-name">Auto-Rickshaw Espress-Oops</h3>
+            </div>
+            <span class="locked-pill">🔒 LOCKED</span>
+          </div>
+          <div class="dish-redacted-wrap">
+            <p class="dish-redacted" aria-hidden="true">
+              Double-shot dark roast shaken over sudden speed-breakers, finished with velvety crema and zero regrets.
+            </p>
+            <div class="dish-hint-overlay" aria-hidden="true">
+              <span class="tap-peek-tag">Redacted</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dish-card" data-dish="Jealous-Of-HOD Spicy Masala Chai">
+          <div class="dish-top">
+            <div class="dish-heading-wrap">
+              <span class="dish-index">03</span>
+              <h3 class="dish-name">Jealous-Of-HOD Spicy Masala Chai</h3>
+            </div>
+            <span class="locked-pill">🔒 LOCKED</span>
+          </div>
+          <div class="dish-redacted-wrap">
+            <p class="dish-redacted" aria-hidden="true">
+              Slow-simmered crushed cardamom, fiery ginger spice, and a dramatic pour served piping hot after midnight.
+            </p>
+            <div class="dish-hint-overlay" aria-hidden="true">
+              <span class="tap-peek-tag">Redacted</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dish-card" data-dish="The Kidnapper's Grand Ransom Platter">
+          <div class="dish-top">
+            <div class="dish-heading-wrap">
+              <span class="dish-index">04</span>
+              <h3 class="dish-name">The Kidnapper's Grand Ransom Platter</h3>
+            </div>
+            <span class="locked-pill">🔒 LOCKED</span>
+          </div>
+          <div class="dish-redacted-wrap">
+            <p class="dish-redacted" aria-hidden="true">
+              A suspiciously generous tasting board of crispy bites, late-night snacks, and non-negotiable dessert demands.
+            </p>
+            <div class="dish-hint-overlay" aria-hidden="true">
+              <span class="tap-peek-tag">Redacted</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dish-card" data-dish="Custom Pizza-Ring Cheesecake">
+          <div class="dish-top">
+            <div class="dish-heading-wrap">
+              <span class="dish-index">05</span>
+              <h3 class="dish-name">Custom Pizza-Ring Cheesecake</h3>
+            </div>
+            <span class="locked-pill">🔒 LOCKED</span>
+          </div>
+          <div class="dish-redacted-wrap">
+            <p class="dish-redacted" aria-hidden="true">
+              Hand-crafted signature slice crowned with toasted golden crust, blush berry compote, and a hidden surprise.
+            </p>
+            <div class="dish-hint-overlay" aria-hidden="true">
+              <span class="tap-peek-tag">Redacted</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Interactive "Annoy the Chef" Mini-Toy -->
+    <section class="glass-panel chef-toy-card reveal reveal-4" aria-labelledby="chef-toy-title">
+      <h2 class="chef-toy-heading" id="chef-toy-title">Kitchen Service Bell</h2>
+      <p class="chef-toy-sub">Head Chef is buried in notes. Tap at your own risk.</p>
+
+      <div class="annoy-btn-wrap">
+        <button type="button" id="annoy-chef-btn" class="annoy-btn">
+          <span class="bell-icon" id="bell-icon" aria-hidden="true">🔔</span>
+          <span>Annoy the Chef While He Studies</span>
+        </button>
+      </div>
+
+      <div class="distraction-counter" aria-live="polite">
+        <span>Times You Distracted Him:</span>
+        <strong id="distraction-count">0</strong>
+      </div>
+
+      <div id="chef-response-box" class="chef-response-box" aria-live="polite">
+        <div class="chef-response-tag">
+          <span>Chef's Kitchen Intercom</span>
+          <span id="chef-response-ping">Just now</span>
+        </div>
+        <p id="chef-response-text" class="chef-response-text"></p>
+      </div>
+    </section>
+
+    <!-- 5. Final Tease Box -->
+    <section class="reveal reveal-5" aria-label="Course 23 Secret Teaser">
+      <button type="button" id="course-23-card" class="final-tease-card">
+        <p class="final-tease-label" id="course-23-label">🔒 COURSE #23: [REDACTED]</p>
+        <p class="final-tease-sub" id="course-23-sub">This one isn't a joke. Unlocks when the countdown ends.</p>
+      </button>
+    </section>
+
+    <footer class="cafe-footer reveal reveal-5">
+      Reserved Exclusively for Shreee <span>♥</span> Est. Midnight
+    </footer>
+  </main>
+
+  <!-- Playful Toast Notification -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite">
+    <div id="toast-bubble" class="toast-bubble"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. LIVE COUNTDOWN TIMER (Dec 12, 2026 10:30 PM IST)
+         ========================================================= */
+      // 2026-12-12T22:30:00+05:30 === 2026-12-12T17:00:00Z
+      var TARGET_MS = Date.parse('2026-12-12T22:30:00+05:30') || Date.UTC(2026, 11, 12, 17, 0, 0);
+
+      var cdDays = document.getElementById('cd-days');
+      var cdHours = document.getElementById('cd-hours');
+      var cdMins = document.getElementById('cd-mins');
+      var cdSecs = document.getElementById('cd-secs');
+      var countdownActive = document.getElementById('countdown-active');
+      var doorsOpenState = document.getElementById('doors-open-state');
+      var course23Card = document.getElementById('course-23-card');
+      var course23Label = document.getElementById('course-23-label');
+      var course23Sub = document.getElementById('course-23-sub');
+
+      var doorsOpened = false;
+      var prevValues = { d: null, h: null, m: null, s: null };
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function setUnit(el, key, value) {
+        var formatted = pad2(value);
+        if (prevValues[key] !== formatted) {
+          el.textContent = formatted;
+          if (prevValues[key] !== null) {
+            el.classList.remove('tick');
+            void el.offsetWidth;
+            el.classList.add('tick');
+            setTimeout(function () {
+              el.classList.remove('tick');
+            }, 210);
+          }
+          prevValues[key] = formatted;
+        }
+      }
+
+      function triggerDoorsOpen() {
+        if (doorsOpened) return;
+        doorsOpened = true;
+        countdownActive.style.display = 'none';
+        doorsOpenState.classList.add('active');
+        course23Card.classList.add('unlocked');
+        course23Label.textContent = '✨ COURSE #23: UNLOCKED';
+        course23Sub.textContent = 'The Doors Are Open! Check WhatsApp for your VIP key ✨';
+        if (typeof window.__launchCelebrationEmbers === 'function') {
+          window.__launchCelebrationEmbers();
+        }
+      }
+
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = TARGET_MS - now;
+
+        if (diff <= 0) {
+          setUnit(cdDays, 'd', 0);
+          setUnit(cdHours, 'h', 0);
+          setUnit(cdMins, 'm', 0);
+          setUnit(cdSecs, 's', 0);
+          triggerDoorsOpen();
+          return;
+        }
+
+        var totalSeconds = Math.floor(diff / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var mins = Math.floor((totalSeconds % 3600) / 60);
+        var secs = totalSeconds % 60;
+
+        setUnit(cdDays, 'd', days);
+        setUnit(cdHours, 'h', hours);
+        setUnit(cdMins, 'm', mins);
+        setUnit(cdSecs, 's', secs);
+      }
+
+      updateCountdown();
+      var countdownInterval = setInterval(function () {
+        updateCountdown();
+        if (doorsOpened) {
+          clearInterval(countdownInterval);
+        }
+      }, 1000);
+
+      /* =========================================================
+         2. TOAST NOTIFICATION HELPER
+         ========================================================= */
+      var toastRegion = document.getElementById('toast-region');
+      var toastBubble = document.getElementById('toast-bubble');
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastBubble.textContent = message;
+        toastRegion.classList.remove('show');
+        void toastRegion.offsetWidth;
+        toastRegion.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastRegion.classList.remove('show');
+        }, 2900);
+      }
+
+      /* =========================================================
+         3. LOCKED MENU INTERACTION (Shake + Playful Toast)
+         ========================================================= */
+      var lockedToasts = [
+        'Nice try, Iceshreem 👀 Doors open Dec 12 at 10:30 PM!',
+        'No peeking under the cloche! 🍽️ Wait for Dec 12 at 10:30 PM.',
+        'Velvet rope is strictly enforced, Birthday Girl ✨ Dec 12 • 10:30 PM!',
+        'Chef put a padlock on the kitchen—nice try, Iceshreem 🔒'
+      ];
+      var lockedToastIndex = 0;
+
+      var dishCards = document.querySelectorAll('.dish-card');
+      dishCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (navigator.vibrate) {
+            try { navigator.vibrate(22); } catch (e) {}
+          }
+
+          card.classList.remove('shaking');
+          void card.offsetWidth;
+          card.classList.add('shaking');
+
+          if (doorsOpened) {
+            showToast('The Doors Are Open! Check WhatsApp for your VIP key ✨');
+          } else {
+            var msg = lockedToasts[lockedToastIndex % lockedToasts.length];
+            lockedToastIndex += 1;
+            showToast(msg);
+          }
+        });
+
+        card.addEventListener('animationend', function () {
+          card.classList.remove('shaking');
+        });
+      });
+
+      course23Card.addEventListener('click', function () {
+        if (navigator.vibrate) {
+          try { navigator.vibrate([18, 40, 18]); } catch (e) {}
+        }
+        if (doorsOpened) {
+          showToast('Course #23 is ready! Check WhatsApp for your VIP key ✨');
+        } else {
+          showToast('Patience, Shreee ✨ Course #23 unlocks when the timer hits zero.');
+        }
+      });
+
+      /* =========================================================
+         4. INTERACTIVE "ANNOY THE CHEF" MINI-TOY
+         ========================================================= */
+      var STORAGE_KEY = 'iceshreem_midnight_cafe_distractions';
+      var chefResponses = [
+        'Oyy! Buffalo is literally fighting for his life in exams right now—wait till Dec 12!',
+        'Stop tapping! Chipkali is trying to revise!',
+        'Chotu is studying so he can afford your unlimited ice cream tab 🍦',
+        'Dramaqueen is currently panicking over syllabus—please come back at 10:30 PM on Dec 12!',
+        'Mote is awake and studying (mostly). Patience, my Iceshreem!',
+        'Kuchupuchu says: go eat dosa and check back when the timer hits zero!'
+      ];
+
+      var annoyBtn = document.getElementById('annoy-chef-btn');
+      var bellIcon = document.getElementById('bell-icon');
+      var countEl = document.getElementById('distraction-count');
+      var responseBox = document.getElementById('chef-response-box');
+      var responseText = document.getElementById('chef-response-text');
+      var responsePing = document.getElementById('chef-response-ping');
+
+      function readStoredCount() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          var parsed = parseInt(raw, 10);
+          return isNaN(parsed) || parsed < 0 ? 0 : parsed;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function writeStoredCount(val) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, String(val));
+        } catch (e) {}
+      }
+
+      var distractionCount = readStoredCount();
+      countEl.textContent = String(distractionCount);
+
+      // Shuffle-bag picker so every response appears evenly without immediate repeats
+      var responseBag = [];
+      var lastResponse = null;
+
+      function nextChefResponse() {
+        if (responseBag.length === 0) {
+          responseBag = chefResponses.slice();
+          for (var i = responseBag.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = responseBag[i];
+            responseBag[i] = responseBag[j];
+            responseBag[j] = tmp;
+          }
+          if (lastResponse && responseBag[responseBag.length - 1] === lastResponse && responseBag.length > 1) {
+            var swap = responseBag[0];
+            responseBag[0] = responseBag[responseBag.length - 1];
+            responseBag[responseBag.length - 1] = swap;
+          }
+        }
+        var picked = responseBag.pop();
+        lastResponse = picked;
+        return picked;
+      }
+
+      function spawnButtonSparks(originEl) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        var rect = originEl.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var symbols = ['✨', '🔔', '🍦', '✦'];
+
+        for (var i = 0; i < 5; i++) {
+          var spark = document.createElement('span');
+          spark.className = 'spark-burst';
+          spark.textContent = symbols[i % symbols.length];
+          var angle = (-Math.PI / 6) - Math.random() * (Math.PI * 2 / 3);
+          var dist = 34 + Math.random() * 42;
+          spark.style.left = (cx + (Math.random() - 0.5) * 90) + 'px';
+          spark.style.top = (cy - 4) + 'px';
+          spark.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+          spark.style.setProperty('--dy', (Math.sin(angle) * dist - 14).toFixed(1) + 'px');
+          document.body.appendChild(spark);
+          (function (node) {
+            setTimeout(function () {
+              if (node.parentNode) node.parentNode.removeChild(node);
+            }, 880);
+          })(spark);
+        }
+      }
+
+      annoyBtn.addEventListener('click', function () {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(18); } catch (e) {}
+        }
+
+        distractionCount += 1;
+        writeStoredCount(distractionCount);
+        countEl.textContent = String(distractionCount);
+
+        // Counter micro-bump
+        countEl.classList.remove('bump');
+        void countEl.offsetWidth;
+        countEl.classList.add('bump');
+        setTimeout(function () {
+          countEl.classList.remove('bump');
+        }, 200);
+
+        // Ring bell animation
+        bellIcon.classList.remove('ringing');
+        void bellIcon.offsetWidth;
+        bellIcon.classList.add('ringing');
+
+        // Show playful chef response
+        responseText.textContent = '“' + nextChefResponse() + '”';
+        responsePing.textContent = 'Tap #' + distractionCount;
+        responseBox.classList.remove('visible');
+        void responseBox.offsetWidth;
+        responseBox.classList.add('visible');
+
+        spawnButtonSparks(annoyBtn);
+      });
+
+      /* =========================================================
+         5. SUBTLE FLOATING GOLDEN EMBER / DUST CANVAS
+         ========================================================= */
+      var canvas = document.getElementById('ember-canvas');
+      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (ctx && !prefersReduced) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var width = 0;
+        var height = 0;
+        var embers = [];
+        var celebrationMotes = [];
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createEmber(randomY) {
+          var isRose = Math.random() < 0.22;
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : height + 10 + Math.random() * 40,
+            r: 0.9 + Math.random() * 1.9,
+            vy: -(0.14 + Math.random() * 0.34),
+            vx: (Math.random() - 0.5) * 0.16,
+            swayAmp: 0.18 + Math.random() * 0.32,
+            swaySpeed: 0.004 + Math.random() * 0.008,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.18 + Math.random() * 0.48,
+            twinkleSpeed: 0.012 + Math.random() * 0.02,
+            color: isRose ? '244, 143, 177' : '212, 175, 55'
+          };
+        }
+
+        function initEmbers() {
+          resizeCanvas();
+          var count = width < 480 ? 30 : 44;
+          embers = [];
+          for (var i = 0; i < count; i++) {
+            embers.push(createEmber(true));
+          }
+        }
+
+        window.__launchCelebrationEmbers = function () {
+          for (var i = 0; i < 42; i++) {
+            var angle = Math.random() * Math.PI * 2;
+            var speed = 1.1 + Math.random() * 2.8;
+            celebrationMotes.push({
+              x: width / 2,
+              y: Math.min(height * 0.32, 260),
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.2,
+              r: 1.5 + Math.random() * 2.6,
+              life: 1,
+              decay: 0.009 + Math.random() * 0.01,
+              color: i % 3 === 0 ? '244, 143, 177' : '242, 217, 141'
+            });
+          }
+        };
+
+        var frame = 0;
+        function renderEmbers() {
+          frame += 1;
+          ctx.clearRect(0, 0, width, height);
+
+          for (var i = 0; i < embers.length; i++) {
+            var p = embers[i];
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(frame * p.swaySpeed + p.phase) * p.swayAmp;
+
+            if (p.y < -16) {
+              embers[i] = createEmber(false);
+              continue;
+            }
+            if (p.x < -12) p.x = width + 12;
+            if (p.x > width + 12) p.x = -12;
+
+            var twinkle = 0.65 + 0.35 * Math.sin(frame * p.twinkleSpeed + p.phase);
+            var a = p.alpha * twinkle;
+
+            var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+            grad.addColorStop(0, 'rgba(' + p.color + ', ' + a.toFixed(3) + ')');
+            grad.addColorStop(0.45, 'rgba(' + p.color + ', ' + (a * 0.35).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(' + p.color + ', 0)');
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (var k = celebrationMotes.length - 1; k >= 0; k--) {
+            var m = celebrationMotes[k];
+            m.x += m.vx;
+            m.y += m.vy;
+            m.vy += 0.03;
+            m.life -= m.decay;
+            if (m.life <= 0) {
+              celebrationMotes.splice(k, 1);
+              continue;
+            }
+            ctx.fillStyle = 'rgba(' + m.color + ', ' + m.life.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(renderEmbers);
+        }
+
+        initEmbers();
+        renderEmbers();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
