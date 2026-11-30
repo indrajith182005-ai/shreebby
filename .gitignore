@@ -1,0 +1,5 @@
+# Never commit private chat exports
+WhatsApp Chat*.txt
+*.txt
+.DS_Store
+Thumbs.db
