@@ -439,22 +439,33 @@ button:focus-visible {
 
 .waiter-card {
   position: relative;
+  overflow: hidden;
+  min-height: 176px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px 14px;
+  justify-content: flex-end;
+  padding: 14px 12px 16px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--hairline);
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.32),
+    0 12px 30px rgba(0, 0, 0, 0.34),
     inset 0 1px 0 rgba(250, 245, 238, 0.07);
   text-align: center;
-  transition: transform 0.22s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s var(--ease-spring), border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.waiter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.14), transparent 68%);
+  transition: opacity 0.24s ease;
 }
 
 .waiter-card:last-child:nth-child(odd) {
@@ -465,46 +476,199 @@ button:focus-visible {
 }
 
 .waiter-card:hover {
-  border-color: var(--gold-border);
-  background: rgba(45, 36, 31, 0.84);
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(45, 36, 31, 0.86);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(212, 175, 55, 0.14),
+    inset 0 1px 0 rgba(250, 245, 238, 0.12);
   transform: translateY(-2px);
 }
 
 .waiter-card:active {
-  transform: scale(0.96);
+  border-color: rgba(212, 175, 55, 0.78);
+  transform: scale(0.97);
 }
 
 .waiter-card.is-selected {
   border-color: var(--gold);
   background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(34, 27, 24, 0.88));
-  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.14);
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.16);
 }
 
-.waiter-monogram {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(212, 175, 55, 0.11);
-  border: 1px solid rgba(212, 175, 55, 0.26);
-  font-size: 20px;
-  line-height: 1;
+.waiter-art-wrap {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 112px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.26s var(--ease-spring);
+  will-change: transform;
+}
+
+.waiter-card:hover .waiter-art-wrap,
+.waiter-card:active .waiter-art-wrap {
+  transform: translateX(-50%) scale(1.07) translateY(-3px);
+}
+
+.waiter-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+
+.waiter-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 28%, rgba(20, 15, 13, 0.72) 64%, rgba(20, 15, 13, 0.96) 100%);
+}
+
+.waiter-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .waiter-name {
   font-family: var(--font-serif);
   font-size: 18px;
+  line-height: 1.2;
   color: var(--text-cream);
   letter-spacing: 0.01em;
 }
 
 .waiter-role {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--text-cocoa);
+  color: rgba(242, 217, 141, 0.78);
+}
+
+/* Personality-Based 60fps Waiter Idle Animations */
+.waiter-art-img.anim-buffalo {
+  transform-origin: center bottom;
+  animation: waiterBuffaloWobble 2.6s ease-in-out infinite;
+}
+
+@keyframes waiterBuffaloWobble {
+  0%, 100% {
+    transform: rotate(-2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-3px);
+  }
+}
+
+.waiter-art-img.anim-chotu {
+  transform-origin: center bottom;
+  animation: waiterChotuHop 1.9s ease-in-out infinite;
+}
+
+@keyframes waiterChotuHop {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03) rotate(2deg);
+  }
+}
+
+.waiter-art-img.anim-mote {
+  transform-origin: bottom center;
+  animation: waiterMoteBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes waiterMoteBreathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.04, 0.95);
+  }
+}
+
+.waiter-art-img.anim-chipkali {
+  transform-origin: center bottom;
+  animation: waiterChipkaliSway 2.8s ease-in-out infinite;
+}
+
+@keyframes waiterChipkaliSway {
+  0%, 100% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(2deg);
+  }
+}
+
+.waiter-art-img.anim-hod {
+  transform-origin: center center;
+  animation: waiterHodHeartbeat 2.2s ease-in-out infinite;
+}
+
+@keyframes waiterHodHeartbeat {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  26% {
+    transform: scale(1.05) translateY(-4px);
+  }
+  44% {
+    transform: scale(1.01) translateY(-1px);
+  }
+  64% {
+    transform: scale(1.06) translateY(-5px);
+  }
+}
+
+.waiter-art-img.anim-drama {
+  transform-origin: center bottom;
+  animation: waiterDramaSwoon 2.4s ease-in-out infinite;
+}
+
+@keyframes waiterDramaSwoon {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+}
+
+.waiter-art-img.anim-kuchu {
+  transform-origin: bottom center;
+  animation: waiterKuchuWiggle 2.1s ease-in-out infinite;
+}
+
+@keyframes waiterKuchuWiggle {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: scale(1.05, 0.96) rotate(2deg) translateY(-3px);
+  }
 }
 
 /* ==========================================================================
@@ -2262,6 +2426,15 @@ button:focus-visible {
 .switcher-emoji {
   font-size: 18px;
   line-height: 1;
+}
+
+.switcher-thumb {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
 }
 
 .switcher-name {
@@ -4062,7 +4235,8 @@ button:focus-visible {
   .sticker-bubu-waiting,
   .bubu-waiting-bubble,
   .sticker-dudu-study,
-  .sticker-bubu-bell {
+  .sticker-bubu-bell,
+  .waiter-art-img {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -5289,13 +5463,13 @@ button:focus-visible {
   };
 
   const WAITER_FLAIR = {
-    Buffalo: { emoji: '🐃', role: 'Head Dosa Runner' },
-    Chotu: { emoji: '🧁', role: '2005 Junior Server' },
-    Mote: { emoji: '😴', role: 'Sleepy Sommelier' },
-    Chipkali: { emoji: '🦎', role: 'Chief Timepass Officer' },
-    'HOD Lover': { emoji: '💐', role: 'Campus Host' },
-    Dramaqueen: { emoji: '🎭', role: 'Overacting Maître d’' },
-    Kuchupuchu: { emoji: '🍓', role: 'VIP Cupcake Butler' },
+    Buffalo: { emoji: '🐃', role: 'Head Dosa Runner', img: 'waiters/buffalo.png', animClass: 'anim-buffalo' },
+    Chotu: { emoji: '🧁', role: '2005 Junior Server', img: 'waiters/chotu.png', animClass: 'anim-chotu' },
+    Mote: { emoji: '😴', role: 'Sleepy Sommelier', img: 'waiters/mote.png', animClass: 'anim-mote' },
+    Chipkali: { emoji: '🦎', role: 'Chief Timepass Officer', img: 'waiters/chipkali.png', animClass: 'anim-chipkali' },
+    'HOD Lover': { emoji: '💐', role: 'Campus Host', img: 'waiters/hod-lover.png', animClass: 'anim-hod' },
+    Dramaqueen: { emoji: '🎭', role: 'Overacting Maître d’', img: 'waiters/dramaqueen.png', animClass: 'anim-drama' },
+    Kuchupuchu: { emoji: '🍓', role: 'VIP Cupcake Butler', img: 'waiters/kuchupuchu.png', animClass: 'anim-kuchu' },
   };
 
   // Fallback used only if opened directly via file:// where fetch('./menu.json') is blocked by browser CORS
@@ -6197,10 +6371,18 @@ button:focus-visible {
       btn.className = 'waiter-card';
       btn.setAttribute('role', 'listitem');
       btn.style.animationDelay = `${index * 45}ms`;
+      const artHtml = flair.img
+        ? `<div class="waiter-art-wrap" aria-hidden="true">
+             <img src="${escapeHtml(flair.img)}" alt="" class="waiter-art-img ${escapeHtml(flair.animClass || '')}" decoding="async" />
+           </div>`
+        : '';
       btn.innerHTML = `
-        <span class="waiter-monogram" aria-hidden="true">${flair.emoji}</span>
-        <span class="waiter-name">${escapeHtml(waiter.name)}</span>
-        <span class="waiter-role">${escapeHtml(flair.role)}</span>
+        ${artHtml}
+        <div class="waiter-card-scrim" aria-hidden="true"></div>
+        <div class="waiter-copy">
+          <span class="waiter-name">${escapeHtml(waiter.name)}</span>
+          <span class="waiter-role">${escapeHtml(flair.role)}</span>
+        </div>
       `;
       btn.addEventListener('click', () => selectWaiter(waiter, true));
       dom.waiterGrid.appendChild(btn);
@@ -6217,8 +6399,11 @@ button:focus-visible {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `switcher-item${isCurrent ? ' is-current' : ''}`;
+      const avatarHtml = flair.img
+        ? `<img src="${escapeHtml(flair.img)}" alt="" class="switcher-thumb" aria-hidden="true" decoding="async" />`
+        : `<span class="switcher-emoji" aria-hidden="true">${flair.emoji}</span>`;
       btn.innerHTML = `
-        <span class="switcher-emoji" aria-hidden="true">${flair.emoji}</span>
+        ${avatarHtml}
         <span class="switcher-name">${escapeHtml(waiter.name)}</span>
       `;
       btn.addEventListener('click', () => {
