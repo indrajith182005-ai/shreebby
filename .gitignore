@@ -1,5 +1,6 @@
-# Never commit private chat exports
+# Never commit private chat exports or raw unoptimized reference folder
 WhatsApp Chat*.txt
 *.txt
+bubu dudu/
 .DS_Store
 Thumbs.db

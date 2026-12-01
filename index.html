@@ -2817,6 +2817,7 @@ button:focus-visible {
    ========================================================================== */
 .teaser-screen {
   padding: 0;
+  overflow-x: hidden;
 }
 
 .teaser-shell {
@@ -2825,6 +2826,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 30px;
+  overflow-x: hidden;
 }
 
 .teaser-reveal {
@@ -2880,15 +2882,18 @@ button:focus-visible {
 
 /* 1. Top VIP Header */
 .vip-header {
+  position: relative;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding-top: 8px;
+  padding-top: 28px;
 }
 
 .vip-badge {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2908,6 +2913,8 @@ button:focus-visible {
 }
 
 .cafe-title {
+  position: relative;
+  z-index: 2;
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(2.15rem, 8.8vw, 2.95rem);
@@ -2933,9 +2940,15 @@ button:focus-visible {
 }
 
 /* 2. Countdown Timer */
+.countdown-card-outer {
+  position: relative;
+  overflow: visible;
+  margin-top: 28px;
+}
+
 .countdown-card {
   position: relative;
-  padding: 24px 18px 22px;
+  padding: 28px 18px 22px;
   text-align: center;
   overflow: hidden;
   border: 1px solid rgba(212, 175, 55, 0.26);
@@ -3257,10 +3270,11 @@ button:focus-visible {
 
 /* 4. Interactive "Annoy the Chef" Mini-Toy */
 .chef-toy-card {
-  padding: 22px 18px 20px;
+  padding: 30px 18px 20px;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  margin-top: 32px;
   background:
     radial-gradient(circle at 50% 100%, rgba(244, 143, 177, 0.09), transparent 62%),
     rgba(31, 24, 21, 0.62);
@@ -3519,6 +3533,336 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   STAGE 0: BUBU & DUDU ANIMATED STICKERS (MOBILE-POLISHED, ZERO OVERFLOW)
+   ========================================================================== */
+.bubu-dudu-sticker {
+  width: clamp(68px, 20vw, 92px);
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+
+/* 1. Dudu Birthday Run-In — Top-Left of VIP Header */
+.sticker-dudu-bday-wrap {
+  position: absolute;
+  left: -4px;
+  top: 2px;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: duduRunIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  will-change: transform, opacity;
+}
+
+.sticker-dudu-bday {
+  width: clamp(68px, 19vw, 88px);
+  transform-origin: center bottom;
+  animation: duduBdayIdle 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes duduRunIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-160px) translateY(6px) rotate(-8deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translateX(-124px) translateY(4px) rotate(-7deg);
+  }
+  26% {
+    transform: translateX(-92px) translateY(-8px) rotate(-5deg);
+  }
+  40% {
+    transform: translateX(-62px) translateY(3px) rotate(-3deg);
+  }
+  54% {
+    transform: translateX(-36px) translateY(-8px) rotate(-2deg);
+  }
+  68% {
+    transform: translateX(-16px) translateY(2px) rotate(-1deg);
+  }
+  78% {
+    transform: translateX(-4px) translateY(-8px) rotate(2deg);
+  }
+  89% {
+    transform: translateX(3px) translateY(0) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes duduBdayIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg) scale(1.03);
+  }
+}
+
+/* 2. Bubu Lying Flat Waiting — Resting on Top-Right of Countdown Card */
+.sticker-bubu-waiting-anchor {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% - 14px);
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sticker-bubu-waiting-reveal {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.65s var(--ease-silk), transform 0.65s var(--ease-silk);
+  will-change: opacity, transform;
+}
+
+.sticker-bubu-waiting-reveal.is-in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sticker-bubu-waiting {
+  width: clamp(72px, 21vw, 92px);
+  transform-origin: bottom center;
+  animation: bubuWaitingBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes bubuWaitingBreathe {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  45% {
+    transform: scale(1.03, 0.96) translateY(1px);
+  }
+  75% {
+    transform: scale(0.99, 1.02) translateY(-1px);
+  }
+}
+
+.bubu-waiting-bubble {
+  position: absolute;
+  right: calc(100% + 6px);
+  bottom: 24px;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 22, 19, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(250, 245, 238, 0.08);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #F6E6BA;
+  pointer-events: none;
+  animation: bubuBubbleBob 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bubu-waiting-bubble::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: rgba(29, 22, 19, 0.92);
+  border-right: 1px solid rgba(212, 175, 55, 0.36);
+  border-top: 1px solid rgba(212, 175, 55, 0.36);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@keyframes bubuBubbleBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* 3. Dudu Studying + Bubu Distracting — Perched on Kitchen Service Bell Card */
+.sticker-dudu-study-anchor {
+  position: absolute;
+  left: 6px;
+  bottom: calc(100% - 16px);
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.sticker-dudu-study {
+  width: clamp(70px, 20vw, 90px);
+  transform-origin: center bottom;
+  animation: duduStudyFocus 2.6s ease-in-out infinite;
+}
+
+@keyframes duduStudyFocus {
+  0%, 100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(2px);
+  }
+}
+
+.sticker-dudu-study-anchor.is-disturbed {
+  animation: duduDisturbedShake 0.55s ease-in-out both;
+}
+
+@keyframes duduDisturbedShake {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateX(-4px) rotate(-6deg) scale(1.03);
+  }
+  38% {
+    transform: translateX(4px) rotate(6deg) scale(1.06);
+  }
+  58% {
+    transform: translateX(-3px) rotate(-4deg) scale(1.04);
+  }
+  78% {
+    transform: translateX(2px) rotate(3deg) scale(1.01);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+.sticker-bubu-bell-anchor {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% - 18px);
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.sticker-bubu-bell {
+  width: clamp(68px, 19.5vw, 88px);
+  transform-origin: center bottom;
+  animation: bubuSneakyIdle 2.8s ease-in-out infinite;
+}
+
+@keyframes bubuSneakyIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+.sticker-bubu-bell-anchor.is-ringing {
+  animation: bubuRingJump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bubuRingJump {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  34% {
+    transform: translateY(-16px) rotate(-14deg) scale(1.12);
+  }
+  66% {
+    transform: translateY(2px) rotate(10deg) scale(0.96);
+  }
+  84% {
+    transform: translateY(-3px) rotate(-3deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.bubu-bell-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 21, 19, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 143, 177, 0.45);
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.78),
+    0 0 18px rgba(244, 143, 177, 0.18);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #FCE4EC;
+  opacity: 0;
+  transform: translateY(8px) scale(0.88);
+  transition: opacity 0.24s var(--ease-silk), transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.bubu-bell-bubble::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: rgba(29, 21, 19, 0.96);
+  border-right: 1px solid rgba(244, 143, 177, 0.45);
+  border-bottom: 1px solid rgba(244, 143, 177, 0.45);
+  transform: rotate(45deg);
+}
+
+.bubu-bell-bubble.is-showing {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 390px) {
+  .vip-header {
+    padding-top: 42px;
+  }
+  .sticker-dudu-bday-wrap {
+    top: 0;
+    left: -2px;
+  }
+  .sticker-dudu-bday {
+    width: 68px;
+  }
+  .bubu-bell-bubble {
+    font-size: 10.5px;
+    padding: 5px 10px;
+  }
+}
+
+/* ==========================================================================
    UNIFIED ILLUSTRATED CHOCOLATE BROWNIE + 23RD CANDLE BLOW-OUT STAGE
    ========================================================================== */
 .brownie-candle-stage {
@@ -3713,6 +4057,20 @@ button:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .sticker-dudu-bday-wrap,
+  .sticker-dudu-bday,
+  .sticker-bubu-waiting,
+  .bubu-waiting-bubble,
+  .sticker-dudu-study,
+  .sticker-bubu-bell {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sticker-bubu-waiting-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
   </style>
@@ -3744,6 +4102,14 @@ button:focus-visible {
       <div class="teaser-shell">
         <!-- 1. Top VIP Header -->
         <header class="vip-header teaser-reveal teaser-reveal-1">
+          <div class="sticker-dudu-bday-wrap" aria-hidden="true">
+            <img
+              src="stickers/dudu-bday.png"
+              alt=""
+              class="bubu-dudu-sticker sticker-dudu-bday"
+              decoding="async"
+            />
+          </div>
           <div class="vip-badge">HAPPY 23RD BIRTHDAY, SHREEE ✨</div>
           <h1 class="cafe-title">Iceshreem's<br />Midnight Café</h1>
           <p class="cafe-subtitle">
@@ -3757,7 +4123,21 @@ button:focus-visible {
         </header>
 
         <!-- 2. Live Countdown Timer -->
-        <section class="teaser-glass-panel countdown-card teaser-reveal teaser-reveal-2" aria-label="Grand Opening Countdown">
+        <div id="countdownCardOuter" class="countdown-card-outer teaser-reveal teaser-reveal-2">
+          <div class="sticker-bubu-waiting-anchor" aria-hidden="true">
+            <div id="bubuWaitingReveal" class="sticker-bubu-waiting-reveal">
+              <span class="bubu-waiting-bubble">Kab khulega... 🕒</span>
+              <img
+                src="stickers/bubu-waiting.png"
+                alt=""
+                class="bubu-dudu-sticker sticker-bubu-waiting"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <section class="teaser-glass-panel countdown-card" aria-label="Grand Opening Countdown">
           <div id="countdown-active">
             <p class="countdown-eyebrow">Velvet Rope Lifts In</p>
             <div class="timer-grid" role="timer" aria-live="off">
@@ -3794,6 +4174,7 @@ button:focus-visible {
             <p class="doors-open-sub">Happy 23rd Birthday, Shreee — tumhara midnight table ready hai ✨</p>
           </div>
         </section>
+        </div>
 
         <!-- 3. Blurred "Sneak Peek" Locked Menu -->
         <section class="teaser-reveal teaser-reveal-3" aria-labelledby="teaser-menu-heading">
@@ -3897,6 +4278,27 @@ button:focus-visible {
 
         <!-- 4. Interactive "Annoy the Chef" Mini-Toy -->
         <section class="teaser-glass-panel chef-toy-card teaser-reveal teaser-reveal-4" aria-labelledby="chef-toy-title">
+          <div id="duduStudySticker" class="sticker-dudu-study-anchor" aria-hidden="true">
+            <img
+              src="stickers/dudu-studying.png"
+              alt=""
+              class="bubu-dudu-sticker sticker-dudu-study"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div id="bubuBellSticker" class="sticker-bubu-bell-anchor" aria-hidden="true">
+            <span id="bubuBellBubble" class="bubu-bell-bubble">OI CHOTU! Padhna band karo! 🔔</span>
+            <img
+              src="stickers/bubu-bell.png"
+              alt=""
+              class="bubu-dudu-sticker sticker-bubu-bell"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
           <h2 class="chef-toy-heading" id="chef-toy-title">Kitchen Service Bell</h2>
           <p class="chef-toy-sub">Head Chef abhi full padhai mode mai hai — apne risk pe bell bajao bby 👀</p>
 
@@ -5153,6 +5555,11 @@ button:focus-visible {
     course23Card: document.getElementById('course23Card'),
     course23Label: document.getElementById('course23Label'),
     course23Sub: document.getElementById('course23Sub'),
+    countdownCardOuter: document.getElementById('countdownCardOuter'),
+    bubuWaitingReveal: document.getElementById('bubuWaitingReveal'),
+    duduStudySticker: document.getElementById('duduStudySticker'),
+    bubuBellSticker: document.getElementById('bubuBellSticker'),
+    bubuBellBubble: document.getElementById('bubuBellBubble'),
 
     passcodeDots: document.getElementById('passcodeDots'),
     gateHint: document.getElementById('gateHint'),
@@ -5505,6 +5912,16 @@ button:focus-visible {
         return line;
       };
 
+      const BUBU_BELL_LINES = [
+        'OI CHOTU! Padhna band karo! 🔔',
+        'Bas karo padhai, bby ko time do! 😤',
+        'Bell bajti rahegi! 🔔✨',
+      ];
+      let bubuBubbleCursor = 0;
+      let bubuBubbleTimer = null;
+      let duduDisturbTimer = null;
+      let bubuRingTimer = null;
+
       dom.annoyChefBtn.addEventListener('click', () => {
         buzz(16);
         distractions += 1;
@@ -5529,6 +5946,40 @@ button:focus-visible {
           setTimeout(() => dom.bellIcon.classList.remove('ringing'), 550);
         }
 
+        // Startled Dudu reaction (reset cleanly via offsetWidth for rapid clicks)
+        if (dom.duduStudySticker) {
+          if (duduDisturbTimer) clearTimeout(duduDisturbTimer);
+          dom.duduStudySticker.classList.remove('is-disturbed');
+          void dom.duduStudySticker.offsetWidth;
+          dom.duduStudySticker.classList.add('is-disturbed');
+          duduDisturbTimer = setTimeout(() => {
+            dom.duduStudySticker.classList.remove('is-disturbed');
+          }, 560);
+        }
+
+        // Jumping Bubu mallet swing + cycling Hinglish speech bubble (2.2s)
+        if (dom.bubuBellSticker) {
+          if (bubuRingTimer) clearTimeout(bubuRingTimer);
+          dom.bubuBellSticker.classList.remove('is-ringing');
+          void dom.bubuBellSticker.offsetWidth;
+          dom.bubuBellSticker.classList.add('is-ringing');
+          bubuRingTimer = setTimeout(() => {
+            dom.bubuBellSticker.classList.remove('is-ringing');
+          }, 620);
+        }
+
+        if (dom.bubuBellBubble) {
+          if (bubuBubbleTimer) clearTimeout(bubuBubbleTimer);
+          dom.bubuBellBubble.textContent = BUBU_BELL_LINES[bubuBubbleCursor % BUBU_BELL_LINES.length];
+          bubuBubbleCursor += 1;
+          dom.bubuBellBubble.classList.remove('is-showing');
+          void dom.bubuBellBubble.offsetWidth;
+          dom.bubuBellBubble.classList.add('is-showing');
+          bubuBubbleTimer = setTimeout(() => {
+            dom.bubuBellBubble.classList.remove('is-showing');
+          }, 2200);
+        }
+
         if (dom.chefResponseBox && dom.chefResponseText && dom.chefResponsePing) {
           dom.chefResponseText.textContent = nextChefLine();
           dom.chefResponsePing.textContent = `Tap #${distractions}`;
@@ -5539,6 +5990,26 @@ button:focus-visible {
 
         spawnBellSparks(dom.annoyChefBtn);
       });
+    }
+
+    // 4. Scroll-triggered reveal for Bubu Waiting sticker on Countdown Card
+    if (dom.bubuWaitingReveal && dom.countdownCardOuter) {
+      if ('IntersectionObserver' in window) {
+        const bubuObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                dom.bubuWaitingReveal.classList.add('is-in-view');
+                bubuObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        bubuObserver.observe(dom.countdownCardOuter);
+      } else {
+        dom.bubuWaitingReveal.classList.add('is-in-view');
+      }
     }
   }
 
