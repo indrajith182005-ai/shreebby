@@ -2511,6 +2511,52 @@ button:focus-visible {
   z-index: 125;
 }
 
+/* Discreet Midnight Café Sound Mute/Unmute Pill */
+.sound-toggle-btn {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  left: 16px;
+  z-index: 90;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-cream);
+  background: rgba(28, 22, 19, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(250, 245, 238, 0.1);
+  transition:
+    bottom 0.28s var(--ease-silk),
+    transform 0.16s var(--ease-spring),
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+body.is-menu-screen .sound-toggle-btn {
+  bottom: calc(94px + var(--safe-bottom));
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--gold);
+}
+
+.sound-toggle-btn:active {
+  transform: scale(0.92);
+}
+
+.sound-toggle-btn.is-muted {
+  opacity: 0.72;
+  border-color: rgba(250, 245, 238, 0.16);
+}
+
 .kiss-edge-flash {
   position: fixed;
   inset: 0;
@@ -4257,6 +4303,16 @@ button:focus-visible {
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
   <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
+  <!-- Discreet Midnight Café Sound Effects Toggle -->
+  <button
+    type="button"
+    id="soundToggleBtn"
+    class="sound-toggle-btn"
+    aria-label="Mute café sounds"
+    aria-pressed="false"
+    title="Toggle café sounds"
+  >🔊</button>
+
   <!-- Toast Popup for Waiter Tease Lines & Micro-Notifications -->
   <div id="waiterToast" class="toast-container" role="status" aria-live="polite">
     <div id="toastCard" class="toast-card" title="Tap to dismiss">
@@ -4565,7 +4621,7 @@ button:focus-visible {
       <header class="section-heading">
         <span class="section-kicker">Step 01 · Table Service</span>
         <h2 class="section-title">Choose Tonight's Waiter</h2>
-        <p class="section-desc">First course serve hone se pehle choose karo bby — aaj raat Seenu ka kaun sa version tumhe serve karega?</p>
+        <p class="section-desc">First course serve hone se pehle choose karo bby — aaj raat Indrajith ka kaun sa version tumhe serve karega?</p>
       </header>
 
       <div id="waiterGrid" class="waiter-grid" role="list"></div>
@@ -5305,7 +5361,7 @@ button:focus-visible {
       </div>
 
       <div class="sweet-note-box">
-        <div class="sweet-note-label">♥ A Note From Seenu</div>
+        <div class="sweet-note-label">♥ A Note From Indrajith</div>
         <p id="memorySweetNote" class="sweet-note-text"></p>
       </div>
 
@@ -5646,7 +5702,7 @@ button:focus-visible {
     finale: {
       headline: 'Happy 23rd Birthday, Shreee',
       special_message:
-        "From that chaotic 3 AM voice note and our very first 2.5 hours at Lulu Mall, to late-night study Meets, endless food debates, and finally having you right here in Kerala, har ek chapter tumhare saath mere saal ka sabse best part raha hai.\n\nEven when you are roasting me as your Chotu, Chipkali, or Buffalo, you are still the person who pulls me out of my shell and makes every stressful day feel lighter. I love how real, caring, and fiercely yourself you are—chahe hum apna future plan kar rahe ho ya is baat pe lad rahe ho ki pizza healthy hota hai ya nhi.\n\nTurning 23 is just the beginning of everything you are going to achieve, and I am so grateful I get to cheer for you, hold your hand, and celebrate this birthday as your partner and best friend. Happy 23rd Birthday, mera pyaara sa Iceshreem bby—here's to growing together, laughing louder, and never running out of memories.\n\n— Forever yours, Seenu",
+        "From that chaotic 3 AM voice note and our very first 2.5 hours at Lulu Mall, to late-night study Meets, endless food debates, and finally having you right here in Kerala, har ek chapter tumhare saath mere saal ka sabse best part raha hai.\n\nEven when you are roasting me as your Chotu, Chipkali, or Buffalo, you are still the person who pulls me out of my shell and makes every stressful day feel lighter. I love how real, caring, and fiercely yourself you are—chahe hum apna future plan kar rahe ho ya is baat pe lad rahe ho ki pizza healthy hota hai ya nhi.\n\nTurning 23 is just the beginning of everything you are going to achieve, and I am so grateful I get to cheer for you, hold your hand, and celebrate this birthday as your partner and best friend. Happy 23rd Birthday, mera pyaara sa Iceshreem bby—here's to growing together, laughing louder, and never running out of memories.\n\n— Forever yours, Indrajith",
       birthday_coupon:
         'One Unlimited Cheat-Day Café & Kochi Date (Zero Diet Police Allowed!): Redeemable for crispy homemade Kerala dosa, North Indian paneer & chicken, your favorite butterscotch ice cream, freshly baked homemade brownies, and a mandatory photobooth strip—all on my tab.',
     },
@@ -5657,6 +5713,7 @@ button:focus-visible {
     data: null,
     enteredCode: '',
     gateLocked: false,
+    gateUnlocked: false,
     currentScreen: 'countdown',
     countdownTimerId: null,
     isTimerUnlocked: false,
@@ -5831,6 +5888,7 @@ button:focus-visible {
     confettiCanvas: document.getElementById('confettiCanvas'),
     fireworksCanvas: document.getElementById('fireworksCanvas'),
     kissEdgeFlash: document.getElementById('kissEdgeFlash'),
+    soundToggleBtn: document.getElementById('soundToggleBtn'),
 
     kissPayModal: document.getElementById('kissPayModal'),
     kissPaySheet: document.getElementById('kissPaySheet'),
@@ -5849,6 +5907,634 @@ button:focus-visible {
     kissSensorStatus: document.getElementById('kissSensorStatus'),
     kissFallbackBtn: document.getElementById('kissFallbackBtn'),
   };
+
+  /* ------------------------------------------------------------------------
+     Synthesized Web Audio Sound Effects (Zero External Files, Isolated Context)
+     ------------------------------------------------------------------------ */
+  const SOUND_MUTE_STORAGE_KEY = 'iceshreem_midnight_cafe_muted_v1';
+
+  const SoundFX = (() => {
+    let sfxCtx = null;
+    let noiseBuffer = null;
+    let muted = false;
+
+    try {
+      muted = localStorage.getItem(SOUND_MUTE_STORAGE_KEY) === '1';
+    } catch (_) {
+      muted = false;
+    }
+
+    // Warm C-major pentatonic frequencies spanning 2+ octaves for ascending 23 kisses
+    const PENTATONIC_HZ = [
+      523.25, 587.33, 659.25, 783.99, 880.0,
+      1046.5, 1174.66, 1318.51, 1567.98, 1760.0,
+      2093.0,
+    ];
+
+    function ensureContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sfxCtx || sfxCtx.state === 'closed') {
+        sfxCtx = new AudioCtx();
+        noiseBuffer = null;
+      }
+      if (sfxCtx.state === 'suspended') {
+        sfxCtx.resume().catch(() => {});
+      }
+      return sfxCtx;
+    }
+
+    function getNoiseBuffer(ctx) {
+      if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
+      const length = Math.floor(ctx.sampleRate * 0.5);
+      const buf = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < length; i += 1) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      noiseBuffer = buf;
+      return buf;
+    }
+
+    function syncButtonUI() {
+      if (!dom.soundToggleBtn) return;
+      dom.soundToggleBtn.textContent = muted ? '🔇' : '🔊';
+      dom.soundToggleBtn.classList.toggle('is-muted', muted);
+      dom.soundToggleBtn.setAttribute('aria-pressed', String(muted));
+      dom.soundToggleBtn.setAttribute('aria-label', muted ? 'Unmute café sounds' : 'Mute café sounds');
+    }
+
+    function setMuted(next) {
+      muted = Boolean(next);
+      try {
+        localStorage.setItem(SOUND_MUTE_STORAGE_KEY, muted ? '1' : '0');
+      } catch (_) {}
+      syncButtonUI();
+      if (typeof BGM !== 'undefined' && BGM.setMuted) {
+        BGM.setMuted(muted);
+      }
+    }
+
+    function isMuted() {
+      return muted;
+    }
+
+    function toggleMute() {
+      setMuted(!muted);
+      if (!muted) {
+        ensureContext();
+        playTap();
+      }
+    }
+
+    function unlock() {
+      if (!muted) ensureContext();
+    }
+
+    // 1. Kitchen Service Bell Ding (~1850Hz + ~3700Hz overtone, smooth 0.55s decay)
+    function playBell() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, t);
+      master.gain.linearRampToValueAtTime(0.14, t + 0.004);
+      master.gain.exponentialRampToValueAtTime(0.0001, t + 0.56);
+      master.connect(ctx.destination);
+
+      const partials = [
+        { freq: 1850, gain: 0.72 },
+        { freq: 3700, gain: 0.34 },
+        { freq: 5550, gain: 0.11 },
+      ];
+      partials.forEach((p) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, t);
+        g.gain.setValueAtTime(p.gain, t);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(t);
+        osc.stop(t + 0.58);
+      });
+    }
+
+    // 2. Soft Café Tap (warm muted pluck ~520Hz, 45ms)
+    function playTap() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, t);
+      osc.frequency.exponentialRampToValueAtTime(380, t + 0.045);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.075, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.055);
+    }
+
+    // 3. 23 Kisses Ascending Celesta Chime (1..22 rising pentatonic, 23 shimmering 3-note chord)
+    function playKissChime(count) {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      const playCelestaNote = (freq, startTime, duration, vol) => {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+        g2.gain.setValueAtTime(0.22, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.03);
+        osc2.stop(startTime + duration + 0.03);
+      };
+
+      if (count >= KISS_TARGET) {
+        // Shimmering 3-note warm major chord on kiss 23
+        const chord = [523.25, 659.25, 783.99, 1046.5];
+        chord.forEach((hz, i) => {
+          playCelestaNote(hz, t + i * 0.055, 0.85, i === 3 ? 0.08 : 0.11);
+        });
+        return;
+      }
+
+      const norm = Math.max(0, Math.min(1, (count - 1) / Math.max(1, KISS_TARGET - 2)));
+      const scaleIdx = Math.min(PENTATONIC_HZ.length - 1, Math.floor(norm * (PENTATONIC_HZ.length - 1)));
+      const baseHz = PENTATONIC_HZ[scaleIdx];
+      // Subtle micro-pitch lift within same pentatonic step so every single kiss rises gently
+      const microLift = 1 + (norm * 0.04);
+      playCelestaNote(baseHz * microLift, t, 0.34, 0.1);
+    }
+
+    // 4. Rubber Stamp Thud (140Hz -> 45Hz low punch + brief filtered noise burst)
+    function playStampThud() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(45, t + 0.11);
+      oscGain.gain.setValueAtTime(0.0001, t);
+      oscGain.gain.linearRampToValueAtTime(0.22, t + 0.006);
+      oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      osc.connect(oscGain);
+      oscGain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.15);
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = getNoiseBuffer(ctx);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(480, t);
+      filter.Q.setValueAtTime(1.1, t);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.0001, t);
+      nGain.gain.linearRampToValueAtTime(0.11, t + 0.004);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(t);
+      noise.stop(t + 0.075);
+    }
+
+    // 5. Candle Match Strike (soft filtered white-noise whoosh + warm golden chime)
+    function playMatchStrike() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = getNoiseBuffer(ctx);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1100, t);
+      filter.frequency.exponentialRampToValueAtTime(2600, t + 0.13);
+      filter.Q.setValueAtTime(1.4, t);
+
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.0001, t);
+      nGain.gain.linearRampToValueAtTime(0.085, t + 0.025);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(t);
+      noise.stop(t + 0.2);
+
+      // Warm golden chime bloom right after strike
+      [880, 1318.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const start = t + 0.09 + idx * 0.04;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.055, start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.52);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.56);
+      });
+    }
+
+    // 6. Distant Firework Pop (soft muffled pop + delicate high-frequency sparkle shimmer)
+    function playFireworkPop() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const pitchJitter = 0.88 + Math.random() * 0.24;
+
+      // Muffled distant pop thump
+      const osc = ctx.createOscillator();
+      const oGain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(112 * pitchJitter, t);
+      osc.frequency.exponentialRampToValueAtTime(36, t + 0.14);
+      oGain.gain.setValueAtTime(0.0001, t);
+      oGain.gain.linearRampToValueAtTime(0.11, t + 0.008);
+      oGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      osc.connect(oGain);
+      oGain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.18);
+
+      // Soft lowpass air puff
+      const puff = ctx.createBufferSource();
+      puff.buffer = getNoiseBuffer(ctx);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(520 * pitchJitter, t);
+      const pGain = ctx.createGain();
+      pGain.gain.setValueAtTime(0.0001, t);
+      pGain.gain.linearRampToValueAtTime(0.06, t + 0.01);
+      pGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      puff.connect(lp);
+      lp.connect(pGain);
+      pGain.connect(ctx.destination);
+      puff.start(t);
+      puff.stop(t + 0.2);
+
+      // Delicate high-frequency sparkle shimmer
+      for (let i = 0; i < 3; i += 1) {
+        const st = t + 0.04 + i * 0.055 + Math.random() * 0.02;
+        const sparkle = ctx.createOscillator();
+        const sGain = ctx.createGain();
+        sparkle.type = 'sine';
+        sparkle.frequency.setValueAtTime((2400 + Math.random() * 1800), st);
+        sGain.gain.setValueAtTime(0.0001, st);
+        sGain.gain.linearRampToValueAtTime(0.022, st + 0.008);
+        sGain.gain.exponentialRampToValueAtTime(0.0001, st + 0.11);
+        sparkle.connect(sGain);
+        sGain.connect(ctx.destination);
+        sparkle.start(st);
+        sparkle.stop(st + 0.12);
+      }
+    }
+
+    return {
+      unlock,
+      toggleMute,
+      isMuted,
+      syncButtonUI,
+      playBell,
+      playTap,
+      playKissChime,
+      playStampThud,
+      playMatchStrike,
+      playFireworkPop,
+    };
+  })();
+
+  /* ------------------------------------------------------------------------
+     Background Score Manager (BGM — Mobile-Safe, Smooth Crossfades)
+     ------------------------------------------------------------------------ */
+  const BGM = (() => {
+    const MAX_VOLUME = 0.22;
+    const TRACK_URLS = {
+      timer: 'audio/timer-ambient.mp3',
+      cafe: 'audio/cafe-lounge.mp3',
+      bday: 'audio/bday-piano.mp3',
+    };
+
+    const tracks = {};
+    const failed = new Set();
+    const fadeTimers = new WeakMap();
+
+    let activeKey = null;
+    let hasInteracted = false;
+    let muted = SoundFX.isMuted();
+    let micPaused = false;
+    let transitionToken = 0;
+
+    function getTrack(key) {
+      if (!TRACK_URLS[key] || failed.has(key)) return null;
+      if (!tracks[key]) {
+        try {
+          const audio = new Audio(TRACK_URLS[key]);
+          audio.loop = true;
+          audio.preload = 'none';
+          audio.volume = 0;
+          audio.playsInline = true;
+          audio.addEventListener('error', () => {
+            failed.add(key);
+            if (activeKey === key) activeKey = null;
+          });
+          tracks[key] = audio;
+        } catch (_) {
+          failed.add(key);
+          return null;
+        }
+      }
+      return tracks[key];
+    }
+
+    function cancelFade(audio) {
+      if (!audio) return;
+      const existing = fadeTimers.get(audio);
+      if (existing) {
+        cancelAnimationFrame(existing.raf);
+        fadeTimers.delete(audio);
+      }
+    }
+
+    function fadeAudio(audio, targetVol, durationMs, onDone) {
+      if (!audio) {
+        if (onDone) onDone();
+        return;
+      }
+      cancelFade(audio);
+
+      const clampedTarget = Math.max(0, Math.min(1, targetVol));
+      let startVol = 0;
+      try {
+        startVol = Number.isFinite(audio.volume) ? audio.volume : 0;
+      } catch (_) {
+        startVol = 0;
+      }
+
+      if (durationMs <= 16 || Math.abs(clampedTarget - startVol) < 0.002) {
+        try {
+          audio.volume = clampedTarget;
+        } catch (_) {}
+        if (onDone) onDone();
+        return;
+      }
+
+      const startTime = performance.now();
+      const handle = { raf: 0 };
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        // Smoothstep curve for gentle, non-abrupt fade
+        const eased = progress * progress * (3 - 2 * progress);
+        const nextVol = startVol + (clampedTarget - startVol) * eased;
+        try {
+          audio.volume = Math.max(0, Math.min(1, nextVol));
+        } catch (_) {}
+
+        if (progress < 1) {
+          handle.raf = requestAnimationFrame(step);
+        } else {
+          fadeTimers.delete(audio);
+          if (onDone) onDone();
+        }
+      };
+
+      fadeTimers.set(audio, handle);
+      handle.raf = requestAnimationFrame(step);
+    }
+
+    function desiredTrackForState() {
+      if (micPaused || state.candlePhase === 'lit') return null;
+      if (state.currentScreen === 'countdown') return 'timer';
+      if (state.currentScreen === 'finale' && state.wishMade) return 'bday';
+      return 'cafe';
+    }
+
+    function stopAllExcept(keepKey) {
+      Object.entries(tracks).forEach(([k, audio]) => {
+        if (k === keepKey || !audio) return;
+        cancelFade(audio);
+        try {
+          audio.volume = 0;
+          audio.pause();
+        } catch (_) {}
+      });
+    }
+
+    function startAndFadeIn(key, fadeInMs, token) {
+      if (token !== transitionToken) return;
+      if (!key || muted || micPaused || document.hidden || !hasInteracted) return;
+      const audio = getTrack(key);
+      if (!audio) return;
+
+      activeKey = key;
+      stopAllExcept(key);
+
+      try {
+        if (audio.paused) {
+          audio.volume = 0;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                if (token !== transitionToken || muted || micPaused || document.hidden) {
+                  try {
+                    audio.volume = 0;
+                    audio.pause();
+                  } catch (_) {}
+                  return;
+                }
+                fadeAudio(audio, MAX_VOLUME, fadeInMs);
+              })
+              .catch(() => {
+                // Autoplay blocked or missing file — fail silently
+              });
+          } else {
+            fadeAudio(audio, MAX_VOLUME, fadeInMs);
+          }
+        } else {
+          fadeAudio(audio, MAX_VOLUME, fadeInMs);
+        }
+      } catch (_) {
+        // Fail silently
+      }
+    }
+
+    function transitionTo(targetKey, fadeInMs = 1200, fadeOutMs = 1200) {
+      transitionToken += 1;
+      const token = transitionToken;
+
+      if (!targetKey || muted || micPaused || document.hidden || !hasInteracted) {
+        const cur = activeKey ? tracks[activeKey] : null;
+        if (cur && !cur.paused) {
+          fadeAudio(cur, 0, Math.min(fadeOutMs, 450), () => {
+            if (token !== transitionToken) return;
+            try {
+              cur.pause();
+            } catch (_) {}
+          });
+        }
+        return;
+      }
+
+      if (activeKey === targetKey && tracks[targetKey]) {
+        startAndFadeIn(targetKey, fadeInMs, token);
+        return;
+      }
+
+      const prevAudio = activeKey ? tracks[activeKey] : null;
+      if (prevAudio && !prevAudio.paused) {
+        fadeAudio(prevAudio, 0, fadeOutMs, () => {
+          if (token !== transitionToken) return;
+          try {
+            prevAudio.pause();
+          } catch (_) {}
+          startAndFadeIn(targetKey, fadeInMs, token);
+        });
+      } else {
+        startAndFadeIn(targetKey, fadeInMs, token);
+      }
+    }
+
+    function onFirstGesture(e) {
+      if (hasInteracted) return;
+      hasInteracted = true;
+      // If the user's very first tap was on the mute button itself, let toggleMute handle playback
+      if (e && dom.soundToggleBtn && (e.target === dom.soundToggleBtn || dom.soundToggleBtn.contains(e.target))) {
+        return;
+      }
+      if (!muted && !micPaused && !document.hidden) {
+        transitionTo(desiredTrackForState(), 1200, 1200);
+      }
+    }
+
+    function syncToScreen() {
+      if (state.currentScreen !== 'finale') {
+        micPaused = false;
+      }
+      if (!hasInteracted || muted || micPaused || document.hidden) return;
+      const target = desiredTrackForState();
+      transitionTo(target, 1200, 1200);
+    }
+
+    function pauseForMic() {
+      micPaused = true;
+      transitionToken += 1;
+      const token = transitionToken;
+      const cur = activeKey ? tracks[activeKey] : null;
+      if (cur && !cur.paused) {
+        fadeAudio(cur, 0, 520, () => {
+          if (token !== transitionToken) return;
+          try {
+            cur.pause();
+          } catch (_) {}
+        });
+      }
+    }
+
+    function startBirthdayFinale() {
+      micPaused = false;
+      transitionToken += 1;
+      const token = transitionToken;
+      stopAllExcept('bday');
+      if (!hasInteracted || muted || document.hidden) {
+        activeKey = 'bday';
+        return;
+      }
+      const bdayAudio = getTrack('bday');
+      if (bdayAudio) {
+        try {
+          bdayAudio.currentTime = 0;
+        } catch (_) {}
+      }
+      startAndFadeIn('bday', 1500, token);
+    }
+
+    function setMuted(nextMuted) {
+      muted = Boolean(nextMuted);
+      transitionToken += 1;
+      const token = transitionToken;
+      if (muted) {
+        Object.values(tracks).forEach((audio) => {
+          if (!audio) return;
+          fadeAudio(audio, 0, 260, () => {
+            if (token !== transitionToken) return;
+            try {
+              audio.pause();
+            } catch (_) {}
+          });
+        });
+      } else if (hasInteracted && !micPaused && !document.hidden) {
+        startAndFadeIn(desiredTrackForState(), 850, token);
+      }
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        transitionToken += 1;
+        Object.values(tracks).forEach((audio) => {
+          if (!audio) return;
+          cancelFade(audio);
+          try {
+            audio.volume = 0;
+            audio.pause();
+          } catch (_) {}
+        });
+      } else if (hasInteracted && !muted && !micPaused) {
+        transitionTo(desiredTrackForState(), 900, 400);
+      }
+    }
+
+    return {
+      onFirstGesture,
+      syncToScreen,
+      pauseForMic,
+      startBirthdayFinale,
+      setMuted,
+      handleVisibilityChange,
+    };
+  })();
 
   /* ------------------------------------------------------------------------
      Utility Helpers
@@ -5903,8 +6589,10 @@ button:focus-visible {
 
     if (target === 'menu') {
       dom.floatingTrayWrap.classList.add('is-visible');
+      document.body.classList.add('is-menu-screen');
     } else {
       dom.floatingTrayWrap.classList.remove('is-visible');
+      document.body.classList.remove('is-menu-screen');
     }
 
     if (target !== 'finale') {
@@ -5914,7 +6602,106 @@ button:focus-visible {
       stopMidnightFireworks();
     }
 
+    BGM.syncToScreen();
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ------------------------------------------------------------------------
+     Progress Auto-Save (localStorage)
+     ------------------------------------------------------------------------ */
+  const PROGRESS_STORAGE_KEY = 'iceshreem_midnight_cafe_progress_v1';
+
+  function saveProgress() {
+    try {
+      const payload = {
+        gateUnlocked: Boolean(state.gateUnlocked),
+        selectedWaiterName: state.selectedWaiter ? state.selectedWaiter.name : null,
+        orderTrayIds: state.orderTray.map((entry) => entry.id),
+        billPaid: Boolean(state.billPaid),
+        kissCount: Number(state.kissCount) || 0,
+        wishMade: Boolean(state.wishMade),
+      };
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {
+      // ignore storage errors
+    }
+  }
+
+  function restoreSavedProgress() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return false;
+
+      state.gateUnlocked = Boolean(saved.gateUnlocked);
+      state.billPaid = Boolean(saved.billPaid);
+      state.wishMade = Boolean(saved.wishMade);
+      state.kissCount = Math.max(0, Math.min(KISS_TARGET, Number(saved.kissCount) || 0));
+
+      if (state.wishMade) {
+        state.billPaid = true;
+        state.kissCount = KISS_TARGET;
+        state.candlePhase = 'extinguished';
+      } else if (state.billPaid) {
+        state.kissCount = KISS_TARGET;
+      }
+
+      // Rehydrate orderTray from saved dish IDs (e.g. 'starters_old::0')
+      const restoredTray = [];
+      const seenIds = new Set();
+      if (Array.isArray(saved.orderTrayIds) && state.data && state.data.courses) {
+        saved.orderTrayIds.forEach((id) => {
+          if (typeof id !== 'string' || seenIds.has(id)) return;
+          const parts = id.split('::');
+          if (parts.length !== 2) return;
+          const courseKey = parts[0];
+          const idx = Number(parts[1]);
+          const list = state.data.courses[courseKey];
+          if (Array.isArray(list) && Number.isInteger(idx) && idx >= 0 && idx < list.length) {
+            seenIds.add(id);
+            restoredTray.push({ id, courseKey, dish: list[idx] });
+            state.viewedDishes.add(id);
+          }
+        });
+      }
+      state.orderTray = restoredTray;
+
+      // Rehydrate selectedWaiter by name
+      if (typeof saved.selectedWaiterName === 'string' && state.data && Array.isArray(state.data.waiter_nicknames)) {
+        const found = state.data.waiter_nicknames.find((w) => w.name === saved.selectedWaiterName);
+        if (found) {
+          state.selectedWaiter = found;
+          if (dom.currentWaiterName) dom.currentWaiterName.textContent = found.name;
+          state.gateUnlocked = true;
+        }
+      }
+
+      return Boolean(state.gateUnlocked || state.selectedWaiter || state.orderTray.length || state.billPaid || state.wishMade);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function enterRestoredScreenOrGate() {
+    const hasSaved = restoreSavedProgress();
+    if (hasSaved && state.selectedWaiter) {
+      renderActiveCourse();
+      updateTrayUI(false);
+      if (state.billPaid || state.wishMade) {
+        renderReceipt();
+        renderFinaleContent();
+        syncReceiptPaidState(false);
+      }
+      switchScreen('menu');
+      return;
+    }
+    if (hasSaved && state.gateUnlocked) {
+      switchScreen('waiter');
+      return;
+    }
+    switchScreen('gate');
   }
 
   /* ------------------------------------------------------------------------
@@ -5950,7 +6737,7 @@ button:focus-visible {
   function isPreviewBypassActive() {
     try {
       const params = new URLSearchParams(window.location.search);
-      return params.get('preview') === 'seenu';
+      return params.get('preview') === 'indrajith';
     } catch (_) {
       return false;
     }
@@ -5975,7 +6762,7 @@ button:focus-visible {
       launchGoldenConfetti();
 
       setTimeout(() => {
-        switchScreen('gate');
+        enterRestoredScreenOrGate();
         showToast({
           icon: '✨',
           kicker: 'Doors Open · 12/12',
@@ -5986,7 +6773,7 @@ button:focus-visible {
       return;
     }
 
-    switchScreen('gate');
+    enterRestoredScreenOrGate();
     if (mode === 'override') {
       buzz(16);
       showToast({
@@ -6097,6 +6884,7 @@ button:focus-visible {
       let bubuRingTimer = null;
 
       dom.annoyChefBtn.addEventListener('click', () => {
+        SoundFX.playBell();
         buzz(16);
         distractions += 1;
         try {
@@ -6243,7 +7031,7 @@ button:focus-visible {
     updateClock();
     state.countdownTimerId = setInterval(updateClock, 250);
 
-    // Discreet desktop shortcut for Seenu (Shift+U)
+    // Discreet desktop shortcut for Indrajith (Shift+U)
     document.addEventListener('keydown', (e) => {
       if (state.currentScreen === 'countdown' && e.shiftKey && e.key.toLowerCase() === 'u') {
         unlockFromCountdown('override');
@@ -6270,6 +7058,7 @@ button:focus-visible {
 
   function handleDigitInput(digit) {
     if (state.gateLocked || state.enteredCode.length >= 4) return;
+    SoundFX.playTap();
     buzz(8);
     state.enteredCode += digit;
     dom.gateHint.classList.remove('is-error', 'is-success');
@@ -6283,6 +7072,7 @@ button:focus-visible {
 
   function handleBackspace() {
     if (state.gateLocked || !state.enteredCode.length) return;
+    SoundFX.playTap();
     buzz(6);
     state.enteredCode = state.enteredCode.slice(0, -1);
     updatePasscodeDots('normal');
@@ -6290,6 +7080,7 @@ button:focus-visible {
 
   function handleClearCode() {
     if (state.gateLocked) return;
+    SoundFX.playTap();
     buzz(6);
     state.enteredCode = '';
     dom.gateHint.classList.remove('is-error', 'is-success');
@@ -6300,6 +7091,8 @@ button:focus-visible {
   function verifyPasscode() {
     state.gateLocked = true;
     if (state.enteredCode === PASSCODE) {
+      state.gateUnlocked = true;
+      saveProgress();
       buzz(22);
       updatePasscodeDots('success');
       dom.gateHint.classList.add('is-success');
@@ -6415,8 +7208,11 @@ button:focus-visible {
   }
 
   function selectWaiter(waiter, enterMenu) {
+    SoundFX.playTap();
     buzz(14);
     state.selectedWaiter = waiter;
+    state.gateUnlocked = true;
+    saveProgress();
     dom.currentWaiterName.textContent = waiter.name;
     const flair = getWaiterFlair(waiter.name);
 
@@ -6619,6 +7415,7 @@ button:focus-visible {
 
   // Ordering a dish explicitly adds it to Order Tray (with Diet Police interruptions)
   function handleOrderDish(courseKey, idx, dish, fromModal = false) {
+    SoundFX.playTap();
     buzz(14);
     const id = getDishId(courseKey, idx);
     if (isDishInTray(id)) return;
@@ -6653,6 +7450,7 @@ button:focus-visible {
     if (!isDishInTray(id)) {
       state.orderTray.push({ id, courseKey, dish });
     }
+    saveProgress();
     renderActiveCourse();
     updateTrayUI(true);
     if (dom.trayModal.classList.contains('is-open')) {
@@ -6663,8 +7461,10 @@ button:focus-visible {
   function removeDishFromTray(id) {
     const existing = state.orderTray.find((entry) => entry.id === id);
     if (!existing) return;
+    SoundFX.playTap();
     buzz(10);
     state.orderTray = state.orderTray.filter((entry) => entry.id !== id);
+    saveProgress();
     renderActiveCourse();
     updateTrayUI(true);
     syncMemoryModalOrderState();
@@ -6773,7 +7573,7 @@ button:focus-visible {
      ------------------------------------------------------------------------ */
   function openDietModal(popup, dish) {
     buzz(28);
-    const waiterName = state.selectedWaiter ? state.selectedWaiter.name : 'Seenu';
+    const waiterName = state.selectedWaiter ? state.selectedWaiter.name : 'Indrajith';
     dom.dietOfficerHeading.textContent = `Officer ${waiterName} Rok Raha Hai!`;
     dom.dietScoldText.textContent = popup.my_scold;
     dom.dietDishRef.textContent = `Attempted Order: ${dish.dish_name}`;
@@ -6834,7 +7634,7 @@ button:focus-visible {
         const turnEl = document.createElement('div');
         turnEl.className = `chat-turn ${isShreee ? 'is-shreee' : 'is-me'}`;
         turnEl.innerHTML = `
-          <span class="chat-speaker">${isShreee ? 'Shreee' : 'Me · Seenu'}</span>
+          <span class="chat-speaker">${isShreee ? 'Shreee' : 'Me · Indrajith'}</span>
           <div class="chat-bubble">${escapeHtml(verbatimText)}</div>
         `;
         turnsWrap.appendChild(turnEl);
@@ -6924,7 +7724,7 @@ button:focus-visible {
   }
 
   function renderReceipt() {
-    const waiterName = state.selectedWaiter ? state.selectedWaiter.name.toUpperCase() : 'SEENU';
+    const waiterName = state.selectedWaiter ? state.selectedWaiter.name.toUpperCase() : 'INDRAJITH';
     dom.receiptWaiter.textContent = waiterName;
     dom.receiptItemCount.textContent = String(state.orderTray.length);
     dom.receiptItems.innerHTML = '';
@@ -7276,7 +8076,9 @@ button:focus-visible {
   function registerKiss() {
     if (state.billPaid || state.kissCount >= KISS_TARGET) return;
     state.kissCount += 1;
+    saveProgress();
 
+    SoundFX.playKissChime(state.kissCount);
     buzz(35);
     updateKissModalUI();
     spawnKissBurst();
@@ -7293,6 +8095,7 @@ button:focus-visible {
 
   function completeKissSettlement() {
     state.billPaid = true;
+    saveProgress();
     stopKissCamera();
     dom.kissHeartTarget.classList.remove('is-tappable');
     dom.kissHeartIcon.textContent = '✨';
@@ -7305,6 +8108,7 @@ button:focus-visible {
     setTimeout(() => {
       dom.kissPayModal.classList.remove('is-open');
       syncReceiptPaidState(true);
+      SoundFX.playStampThud();
       showToast({
         icon: '💋',
         kicker: 'Tab Settled in Full',
@@ -7486,6 +8290,7 @@ button:focus-visible {
 
     function explodeRocket(r) {
       const { x, y, cfg } = r;
+      SoundFX.playFireworkPop();
 
       // Soft warm radial burst flash
       flashes.push({
@@ -7821,6 +8626,25 @@ button:focus-visible {
 
     if (state.candlePhase === 'lit' || state.wishMade) return;
 
+    // Synchronously create & resume mic AudioContext inside user tap gesture for iOS Safari
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      try {
+        if (!state.audioCtx || state.audioCtx.state === 'closed') {
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+      } catch (_) {
+        // press-and-hold fallback remains available
+      }
+    }
+
+    // Pause background lounge score smoothly so speaker playback never interferes with blow detection
+    BGM.pauseForMic();
+
+    SoundFX.playMatchStrike();
     buzz([18, 24, 30]);
     state.candlePhase = 'lit';
     state.flameHealth = 100;
@@ -7872,7 +8696,8 @@ button:focus-visible {
   }
 
   async function startCandleMic() {
-    stopCandleMic();
+    // Stop any prior mic stream tracks while preserving the gesture-unlocked state.audioCtx
+    stopCandleMic(true);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       dom.candleMicStatus.textContent = 'Mic available nhi hai — neeche press & hold karke candle bujhao';
@@ -7902,7 +8727,12 @@ button:focus-visible {
         return;
       }
 
-      const audioCtx = new AudioCtx();
+      // Reuse gesture-unlocked state.audioCtx from lightTheCandle() (critical for iOS Safari)
+      let audioCtx = state.audioCtx;
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new AudioCtx();
+        state.audioCtx = audioCtx;
+      }
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
       }
@@ -7913,7 +8743,6 @@ button:focus-visible {
       source.connect(analyser);
 
       state.micStream = stream;
-      state.audioCtx = audioCtx;
       state.analyser = analyser;
       state.freqData = new Uint8Array(analyser.frequencyBinCount);
       state.timeData = new Uint8Array(analyser.fftSize);
@@ -7924,12 +8753,12 @@ button:focus-visible {
     }
   }
 
-  function stopCandleMic() {
+  function stopCandleMic(preserveAudioCtx = false) {
     if (state.micStream) {
       state.micStream.getTracks().forEach((track) => track.stop());
       state.micStream = null;
     }
-    if (state.audioCtx) {
+    if (!preserveAudioCtx && state.audioCtx) {
       try {
         state.audioCtx.close();
       } catch (_) {}
@@ -8269,6 +9098,7 @@ button:focus-visible {
   function extinguishCandle(now) {
     state.candlePhase = 'extinguished';
     state.wishMade = true;
+    saveProgress();
     state.isHoldingBlowFallback = false;
     dom.blowFallbackBtn.classList.remove('is-holding');
 
@@ -8291,6 +9121,7 @@ button:focus-visible {
 
     launchGoldenConfetti();
     launchMidnightFireworks();
+    BGM.startBirthdayFinale();
 
     showToast({
       icon: '✨',
@@ -8417,7 +9248,7 @@ button:focus-visible {
 
   async function copyVoucherText() {
     const coupon = state.data?.finale?.birthday_coupon || '';
-    const formatted = `✨ GOLDEN VIP BIRTHDAY VOUCHER (03/12 · 23RD) ✨\n${coupon}\n— Valid Forever · Zero Diet Police · Love, Seenu`;
+    const formatted = `✨ GOLDEN VIP BIRTHDAY VOUCHER (03/12 · 23RD) ✨\n${coupon}\n— Valid Forever · Zero Diet Police · Love, Indrajith`;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(formatted);
@@ -8461,6 +9292,7 @@ button:focus-visible {
 
     dom.courseTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
+        SoundFX.playTap();
         buzz(8);
         state.activeCourse = tab.dataset.course;
         renderActiveCourse();
@@ -8539,6 +9371,29 @@ button:focus-visible {
     window.addEventListener('pointerup', endHoldBlow);
 
     dom.copyVoucherBtn.addEventListener('click', copyVoucherText);
+
+    if (dom.soundToggleBtn) {
+      SoundFX.syncButtonUI();
+      dom.soundToggleBtn.addEventListener('click', () => {
+        buzz(8);
+        SoundFX.toggleMute();
+      });
+    }
+
+    // Unlock SoundFX & start mobile-safe Background Score on first user interaction
+    const unlockAudioOnce = (e) => {
+      SoundFX.unlock();
+      BGM.onFirstGesture(e);
+      window.removeEventListener('pointerdown', unlockAudioOnce);
+      window.removeEventListener('click', unlockAudioOnce);
+      window.removeEventListener('keydown', unlockAudioOnce);
+    };
+    window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+    window.addEventListener('click', unlockAudioOnce, { passive: true });
+    window.addEventListener('keydown', unlockAudioOnce, { passive: true });
+
+    // Pause BGM cleanly when switching tabs/apps (e.g. WhatsApp) and gently resume on return
+    document.addEventListener('visibilitychange', BGM.handleVisibilityChange);
   }
 
   async function init() {
