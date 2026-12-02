@@ -671,6 +671,20 @@ button:focus-visible {
   }
 }
 
+.waiter-art-img.anim-fartu {
+  transform-origin: center bottom;
+  animation: waiterFartuWiggle 2.3s ease-in-out infinite;
+}
+
+@keyframes waiterFartuWiggle {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
 /* ==========================================================================
    STAGE 3: 3-COURSE MEMORY TASTING MENU
    ========================================================================== */
@@ -1251,6 +1265,15 @@ button:focus-visible {
   border: 1px solid var(--gold-border);
   font-size: 16px;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.toast-waiter-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }
 
 .toast-body {
@@ -5526,6 +5549,7 @@ body.is-menu-screen .sound-toggle-btn {
     'HOD Lover': { emoji: '💐', role: 'Campus Host', img: 'waiters/hod-lover.png', animClass: 'anim-hod' },
     Dramaqueen: { emoji: '🎭', role: 'Overacting Maître d’', img: 'waiters/dramaqueen.png', animClass: 'anim-drama' },
     Kuchupuchu: { emoji: '🍓', role: 'VIP Cupcake Butler', img: 'waiters/kuchupuchu.png', animClass: 'anim-kuchu' },
+    'Fartu Bby': { emoji: '💨', role: 'Silent But Deadly Server', img: 'waiters/fartu-bby.png', animClass: 'anim-fartu' },
   };
 
   // Fallback used only if opened directly via file:// where fetch('./menu.json') is blocked by browser CORS
@@ -5538,6 +5562,7 @@ body.is-menu-screen .sound-toggle-btn {
       { name: 'HOD Lover', tease_line: 'Why are you serving me? Go on a date with your HOD na!' },
       { name: 'Dramaqueen', tease_line: 'Overacting ki dukaan, I can never win against you in drama.' },
       { name: 'Kuchupuchu', tease_line: 'Mera pyaara sa kuchupuchu cupcake—ab jaldi se order leke aao.' },
+      { name: 'Fartu Bby', tease_line: 'Aree bby maine kuch nhi kiya... woh chair ki aawaz thi, pakka! 💨🙈' },
     ],
     diet_monitor_popups: [
       {
@@ -6556,9 +6581,13 @@ body.is-menu-screen .sound-toggle-btn {
       .replace(/'/g, '&#39;');
   }
 
-  function showToast({ icon = '☕', kicker = 'Café Note', message = '', duration = 5200 }) {
+  function showToast({ icon = '☕', img = '', kicker = 'Café Note', message = '', duration = 5200 }) {
     if (state.toastTimer) clearTimeout(state.toastTimer);
-    dom.toastIcon.textContent = icon;
+    if (img) {
+      dom.toastIcon.innerHTML = `<img src="${escapeHtml(img)}" alt="" class="toast-waiter-img" />`;
+    } else {
+      dom.toastIcon.textContent = icon;
+    }
     dom.toastKicker.textContent = kicker;
     dom.toastMessage.textContent = message;
     dom.waiterToast.classList.add('is-visible');
@@ -6732,6 +6761,7 @@ body.is-menu-screen .sound-toggle-btn {
     "Kuchupuchu cupcake, chup chap padhne do naa — exam pass hoga tabhi toh KFC aur pizza vala ransom de paunga! 🍓🍕",
     "Aree bby, HOD kitchen mai nhi hai, check karna band karo! Doors Dec 12 ko 10:30 PM sharp khulenge! 💐🔒",
     "Ek aur baar bell bajaya na bby, toh birthday pe Diet Police ko Head Security bana dunga! 🚨🧁",
+    "Oyy! Fartu Bby ko disturb mat karo bby — exam stress mai chair se ajeeb aawaz aa rahi hai! 💨📚",
   ];
 
   function isPreviewBypassActive() {
@@ -7224,6 +7254,7 @@ body.is-menu-screen .sound-toggle-btn {
 
     showToast({
       icon: flair.emoji,
+      img: flair.img,
       kicker: `Serving You: ${waiter.name}`,
       message: `"${waiter.tease_line}"`,
       duration: 5600,
