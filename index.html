@@ -2197,10 +2197,12 @@ button:focus-visible {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
-/* Headline & Letter */
+/* Headline & Letter with Ghost Photo Collage + Peek */
 .finale-letter-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  padding: 28px 22px 26px;
+  padding: 18px 22px 26px;
   border-radius: var(--radius-lg);
   background: rgba(29, 22, 19, 0.86);
   backdrop-filter: blur(20px);
@@ -2210,6 +2212,270 @@ button:focus-visible {
     0 24px 64px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(250, 245, 238, 0.08);
   animation: revealFloat 0.95s var(--ease-silk) 0.25s both;
+}
+
+.letter-collage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 3px;
+  opacity: 0.24;
+  filter: sepia(0.25) brightness(0.72) contrast(1.05);
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-silk), filter 0.5s var(--ease-silk);
+}
+
+.letter-collage-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #140f0d;
+  overflow: hidden;
+  display: block;
+  cursor: zoom-in;
+}
+
+.letter-collage-tile.is-span-2 {
+  grid-column: span 2;
+}
+
+.letter-collage-tile.is-span-3 {
+  grid-column: 1 / -1;
+}
+
+.letter-collage-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.35s var(--ease-silk);
+}
+
+.finale-letter-card.is-peeking .letter-collage-tile:hover img,
+.finale-letter-card.is-peeking .letter-collage-tile:active img {
+  transform: scale(1.04);
+}
+
+.letter-collage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(26, 19, 16, 0.62), rgba(20, 15, 13, 0.84));
+  transition: opacity 0.45s var(--ease-silk);
+}
+
+.letter-peek-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.letter-peek-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 16, 14, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  color: #F2D98D;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  transition: transform 0.16s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.letter-peek-btn:hover {
+  border-color: var(--gold);
+  background: rgba(34, 26, 22, 0.92);
+}
+
+.letter-peek-btn:active {
+  transform: scale(0.95);
+}
+
+.letter-foreground {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.45s var(--ease-silk);
+}
+
+.letter-peek-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 5;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 15, 13, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F2D98D;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-silk), transform 0.35s var(--ease-silk);
+}
+
+.finale-letter-card.is-peeking .letter-foreground {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.finale-letter-card.is-peeking .letter-collage-scrim {
+  opacity: 0;
+}
+
+.finale-letter-card.is-peeking .letter-collage-bg {
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+}
+
+.finale-letter-card.is-peeking .letter-peek-hint {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Tap-to-Zoom Photo Lightbox Modal */
+.photo-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(18px + var(--safe-top)) 14px calc(22px + var(--safe-bottom));
+  background: rgba(11, 8, 7, 0.90);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-silk);
+}
+
+.photo-lightbox-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.photo-lightbox-top {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.photo-lightbox-counter {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 22, 19, 0.82);
+  border: 1px solid var(--gold-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #F2D98D;
+}
+
+.photo-lightbox-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 22, 19, 0.85);
+  border: 1px solid var(--gold-border);
+  color: var(--text-cream);
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.photo-lightbox-close:active {
+  transform: scale(0.92);
+}
+
+.photo-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 92vw;
+  max-height: 82dvh;
+}
+
+.photo-lightbox-img {
+  max-width: 92vw;
+  max-height: 82dvh;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+  display: block;
+  transform: scale(0.95);
+  transition: transform 0.28s var(--ease-silk);
+}
+
+.photo-lightbox-backdrop.is-open .photo-lightbox-img {
+  transform: scale(1);
+}
+
+.photo-lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(26, 20, 17, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-border);
+  color: #F2D98D;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.photo-lightbox-nav.is-prev {
+  left: 12px;
+}
+
+.photo-lightbox-nav.is-next {
+  right: 12px;
+}
+
+.photo-lightbox-nav:active {
+  transform: translateY(-50%) scale(0.92);
 }
 
 .finale-headline {
@@ -2253,6 +2519,7 @@ button:focus-visible {
   font-size: 15px;
   line-height: 1.72;
   color: var(--text-cream);
+  white-space: pre-line;
 }
 
 .finale-message p.finale-signature {
@@ -4290,6 +4557,261 @@ body.is-menu-screen .sound-toggle-btn {
   animation: revealFloat 0.65s var(--ease-silk) both;
 }
 
+/* ==========================================================================
+   STAGE 0 -> STAGE 1: LUXURY VELVET PULL-ROPE & THEATER CURTAIN LIFT
+   ========================================================================== */
+.velvet-rope-wrap {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.velvet-rope-wrap.is-visible {
+  display: flex;
+}
+
+.velvet-rope-drop {
+  transform: translate3d(0, -340px, 0);
+  transition: transform 0.95s cubic-bezier(0.22, 1.12, 0.36, 1);
+  will-change: transform;
+}
+
+.velvet-rope-wrap.is-dropped .velvet-rope-drop {
+  transform: translate3d(0, 0, 0);
+}
+
+.velvet-rope-wrap.is-lifting .velvet-rope-drop {
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, -135vh, 0);
+}
+
+.velvet-rope-pull {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.velvet-rope-wrap.is-dragging .velvet-rope-pull {
+  transition: none;
+}
+
+.velvet-rope-sway {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  animation: velvetRopeSway 3.8s ease-in-out infinite;
+}
+
+.velvet-rope-wrap.is-dragging .velvet-rope-sway,
+.velvet-rope-wrap.is-lifting .velvet-rope-sway {
+  animation-play-state: paused;
+}
+
+@keyframes velvetRopeSway {
+  0%, 100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+.velvet-cord-svg {
+  display: block;
+  width: 24px;
+  height: 292px;
+  margin-top: -172px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+}
+
+.velvet-tassel-handle {
+  position: relative;
+  margin-top: -6px;
+  width: 58px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 28px;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.34));
+  transition: filter 0.22s ease, transform 0.18s var(--ease-spring);
+}
+
+.velvet-tassel-handle::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, transparent 68%);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: tasselHaloPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes tasselHaloPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.92;
+  }
+}
+
+.velvet-rope-wrap.is-dragging .velvet-tassel-handle {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 26px rgba(242, 217, 141, 0.58));
+}
+
+.velvet-tassel-svg {
+  width: 52px;
+  height: 74px;
+  display: block;
+  pointer-events: none;
+}
+
+.velvet-rope-hint {
+  position: absolute;
+  left: calc(50% + 36px);
+  bottom: 16px;
+  max-width: min(156px, calc(50vw - 44px));
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(24, 17, 15, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.46);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(250, 245, 238, 0.08);
+  color: #F6E2A5;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.32;
+  text-align: left;
+  letter-spacing: 0.01em;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  animation: ropeHintBob 2.2s ease-in-out infinite;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.velvet-rope-hint::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: rgba(24, 17, 15, 0.92);
+  border-left: 1px solid rgba(212, 175, 55, 0.46);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.46);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.velvet-rope-wrap.is-dragging .velvet-rope-hint,
+.velvet-rope-wrap.is-lifting .velvet-rope-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes ropeHintBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Countdown Screen acting as Heavy Velvet Theater Curtain */
+#screenCountdown.is-rope-ready {
+  animation: none;
+  transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+#screenCountdown.is-rope-ready.is-dragging {
+  transition: none;
+}
+
+#screenCountdown.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 92% 46% at 50% -6%, rgba(212, 175, 55, 0.14), transparent 65%),
+    radial-gradient(ellipse 75% 42% at 88% 22%, rgba(122, 19, 43, 0.22), transparent 60%),
+    linear-gradient(180deg, #16100E 0%, #1C1411 72%, #2B1016 94%, #4A101E 100%);
+  border-bottom: 4px solid #D4AF37;
+  box-shadow:
+    inset 0 -16px 28px rgba(10, 5, 6, 0.72),
+    0 6px 0 0 #6B1124,
+    0 9px 0 0 rgba(212, 175, 55, 0.72),
+    0 28px 72px rgba(0, 0, 0, 0.9);
+  animation: none;
+  will-change: transform;
+}
+
+#screenCountdown.curtain-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(242, 217, 141, 0.65) 0 4px,
+    rgba(138, 22, 46, 0.85) 4px 10px,
+    rgba(212, 175, 55, 0.5) 10px 14px
+  );
+  opacity: 0.75;
+}
+
+#screenCountdown.curtain-overlay .teaser-shell {
+  width: 100%;
+  max-width: 472px;
+  margin: 0 auto;
+}
+
+#screenCountdown.curtain-overlay.is-lifting {
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transform: translate3d(0, -105%, 0) !important;
+}
+
+#screenGate.is-under-curtain {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -4305,7 +4827,9 @@ body.is-menu-screen .sound-toggle-btn {
   .bubu-waiting-bubble,
   .sticker-dudu-study,
   .sticker-bubu-bell,
-  .waiter-art-img {
+  .waiter-art-img,
+  .velvet-rope-sway,
+  .velvet-rope-hint {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -4343,6 +4867,96 @@ body.is-menu-screen .sound-toggle-btn {
       <div class="toast-body">
         <span id="toastKicker" class="toast-kicker">Server Note</span>
         <p id="toastMessage" class="toast-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Velvet Pull-Rope & Golden Tassel (Drops when Countdown Hits Zero) -->
+  <div id="velvetRopeWrap" class="velvet-rope-wrap" aria-hidden="true">
+    <div id="velvetRopeDrop" class="velvet-rope-drop">
+      <div id="velvetRopePull" class="velvet-rope-pull">
+        <div class="velvet-rope-sway">
+          <!-- Braided Deep-Crimson & Gold Velvet Cord -->
+          <svg class="velvet-cord-svg" viewBox="0 0 24 292" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="velvetCordBase" x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3E0714" />
+                <stop offset="30%" stop-color="#8F1934" />
+                <stop offset="56%" stop-color="#B02443" />
+                <stop offset="82%" stop-color="#6B0F24" />
+                <stop offset="100%" stop-color="#320510" />
+              </linearGradient>
+              <linearGradient id="cordGoldThread" x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8A6716" />
+                <stop offset="45%" stop-color="#F6DF93" />
+                <stop offset="72%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#785810" />
+              </linearGradient>
+              <pattern id="velvetBraidPattern" width="24" height="22" patternUnits="userSpaceOnUse">
+                <path d="M4 0 C12 5, 16 11, 20 17" stroke="#530A1B" stroke-width="4.2" stroke-linecap="round" opacity="0.65" />
+                <path d="M5 4 C11 8, 15 13, 19 20" stroke="url(#cordGoldThread)" stroke-width="2.1" stroke-linecap="round" opacity="0.92" />
+                <path d="M5 13 C10 16, 14 19, 19 22" stroke="#C73252" stroke-width="2.4" stroke-linecap="round" opacity="0.52" />
+                <path d="M6 1 C9 3, 11 5, 13 7" stroke="#FFF1C2" stroke-width="0.9" stroke-linecap="round" opacity="0.55" />
+              </pattern>
+            </defs>
+            <rect x="5" y="0" width="14" height="292" rx="7" fill="url(#velvetCordBase)" />
+            <rect x="5" y="0" width="14" height="292" rx="7" fill="url(#velvetBraidPattern)" />
+            <rect x="7.2" y="0" width="2.2" height="292" rx="1.1" fill="#F9E7B2" opacity="0.16" />
+          </svg>
+
+          <!-- Ornate Golden Tassel Pull Handle -->
+          <button
+            type="button"
+            id="velvetTasselHandle"
+            class="velvet-tassel-handle"
+            aria-label="Pull down velvet rope to open Iceshreem's Midnight Café"
+          >
+            <svg class="velvet-tassel-svg" viewBox="0 0 56 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="tasselGoldCap" x1="12" y1="6" x2="44" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8C6816" />
+                  <stop offset="28%" stop-color="#F7E3A1" />
+                  <stop offset="56%" stop-color="#D4AF37" />
+                  <stop offset="85%" stop-color="#9A741A" />
+                  <stop offset="100%" stop-color="#6B4E0E" />
+                </linearGradient>
+                <linearGradient id="tasselFringeGrad" x1="28" y1="30" x2="28" y2="75" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6E19C" />
+                  <stop offset="35%" stop-color="#DDB844" />
+                  <stop offset="78%" stop-color="#B98E23" />
+                  <stop offset="100%" stop-color="#F2D98D" />
+                </linearGradient>
+                <linearGradient id="tasselVelvetBand" x1="15" y1="26" x2="41" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4A0817" />
+                  <stop offset="45%" stop-color="#A11D3B" />
+                  <stop offset="100%" stop-color="#3C0612" />
+                </linearGradient>
+              </defs>
+              <!-- Gold mounting ring -->
+              <circle cx="28" cy="7.5" r="5" stroke="url(#tasselGoldCap)" stroke-width="3" fill="#1C1411" />
+              <!-- Sculpted gold bell crown -->
+              <path d="M21 12 C21 9.5, 35 9.5, 35 12 L39 23 C39 26, 17 26, 17 23 Z" fill="url(#tasselGoldCap)" stroke="#5E430A" stroke-width="0.8" />
+              <ellipse cx="25.5" cy="17" rx="2.2" ry="4.5" fill="#FFF7D6" opacity="0.48" />
+              <!-- Crimson velvet knot collar -->
+              <rect x="16" y="23.5" width="24" height="6.5" rx="3.2" fill="url(#tasselVelvetBand)" stroke="#D4AF37" stroke-width="1" />
+              <path d="M18 26.8 H38" stroke="#F6E19C" stroke-width="1.1" stroke-dasharray="3 2.5" opacity="0.85" />
+              <!-- Gold braid ring -->
+              <rect x="15" y="29.8" width="26" height="3.8" rx="1.9" fill="url(#tasselGoldCap)" />
+              <!-- Full golden fringe skirt -->
+              <path d="M16.5 33.2 L10.5 70.5 C10.2 72.5, 13.5 74.5, 28 74.5 C42.5 74.5, 45.8 72.5, 45.5 70.5 L39.5 33.2 Z" fill="url(#tasselFringeGrad)" />
+              <!-- Individual silk fringe strands -->
+              <path d="M19 34 L15 72.5 M22.5 34 L20 73.5 M26 34 L25 74 M29.5 34 L30 74 M33 34 L35 73.5 M36.5 34 L40.5 72.5" stroke="#7A5A10" stroke-width="1.05" stroke-linecap="round" opacity="0.62" />
+              <path d="M20.8 35 L17.6 72 M24.2 35 L22.5 73 M27.8 35 L27.6 73.5 M31.2 35 L32.6 73 M34.8 35 L37.8 72" stroke="#FFF3C4" stroke-width="0.95" stroke-linecap="round" opacity="0.58" />
+              <!-- Bottom gold trim glint -->
+              <path d="M13 70.5 Q28 75.5 43 70.5" stroke="#FFF0B8" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+            </svg>
+          </button>
+
+          <!-- Floating Glassmorphism Hint Pill Beside Tassel -->
+          <button type="button" id="velvetRopeHint" class="velvet-rope-hint">
+            Velvet rope neeche kheecho bby ✨
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -5308,10 +5922,23 @@ body.is-menu-screen .sound-toggle-btn {
 
       <!-- Candlelit Birthday Celebration Reveal (unlocks after blowing out the 23rd candle) -->
       <div id="birthdayReveal" class="birthday-reveal" aria-live="polite">
-        <article class="finale-letter-card">
-          <h2 id="finaleHeadline" class="finale-headline"></h2>
-          <div class="finale-divider" aria-hidden="true">♥</div>
-          <div id="finaleMessage" class="finale-message"></div>
+        <article id="finaleLetterCard" class="finale-letter-card">
+          <div id="letterCollageBg" class="letter-collage-bg" aria-hidden="true"></div>
+          <div class="letter-collage-scrim" aria-hidden="true"></div>
+
+          <div class="letter-peek-bar">
+            <button type="button" id="letterPeekBtn" class="letter-peek-btn" aria-pressed="false">
+              View Photos ✨
+            </button>
+          </div>
+
+          <div class="letter-foreground">
+            <h2 id="finaleHeadline" class="finale-headline"></h2>
+            <div class="finale-divider" aria-hidden="true">♥</div>
+            <div id="finaleMessage" class="finale-message"></div>
+          </div>
+
+          <span class="letter-peek-hint" aria-hidden="true">Tap any photo to zoom ✨</span>
         </article>
 
         <div class="vip-voucher-wrap">
@@ -5505,6 +6132,22 @@ body.is-menu-screen .sound-toggle-btn {
     </div>
   </div>
 
+  <!-- ================================================================
+       MODAL 6: TAP-TO-ZOOM FINALE PHOTO LIGHTBOX
+       ================================================================ -->
+  <div id="photoLightboxModal" class="photo-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <div class="photo-lightbox-top">
+      <span id="photoLightboxCounter" class="photo-lightbox-counter">1 / 8</span>
+      <button type="button" id="closePhotoLightbox" class="photo-lightbox-close" aria-label="Close photo viewer">×</button>
+    </div>
+
+    <button type="button" id="lightboxPrevBtn" class="photo-lightbox-nav is-prev" aria-label="Previous photo">‹</button>
+    <div class="photo-lightbox-stage">
+      <img id="lightboxImg" class="photo-lightbox-img" src="" alt="Birthday memory photo" />
+    </div>
+    <button type="button" id="lightboxNextBtn" class="photo-lightbox-nav is-next" aria-label="Next photo">›</button>
+  </div>
+
   <script>
 /* ==========================================================================
    Iceshreem's Midnight Café — Application Logic
@@ -5519,6 +6162,17 @@ body.is-menu-screen .sound-toggle-btn {
   const MIN_PER_COURSE = 3;
   const KISS_TARGET = 23;
   const COURSE_KEYS = ['starters_old', 'mains_mid', 'desserts_new'];
+
+  const FINALE_PHOTOS = [
+    'photos/photo-01.jpeg',
+    'photos/photo-02.jpeg',
+    'photos/photo-03.jpeg',
+    'photos/photo-04.jpeg',
+    'photos/photo-05.jpeg',
+    'photos/photo-06.jpeg',
+    'photos/photo-07.jpeg',
+    'photos/photo-08.jpeg',
+  ];
 
   const COURSE_META = {
     starters_old: {
@@ -5597,42 +6251,42 @@ body.is-menu-screen .sound-toggle-btn {
           date: '30/03/2026',
           memory_title: 'Got Him Without Even Praying',
           real_quote: "Me: 'Achha so u broke the fasting. Now how will u get a gud husband' | Shreee: 'got him without even praying'",
-          sweet_note: 'Right from our earliest days, your quick wit and effortless warmth had me grinning at my screen like an idiot.',
+          sweet_note: 'Starting days se hi bby, aapki quick wit aur warmth dekh ke mai phone pe idiots jaise smile karta rehta tha.',
         },
         {
           dish_name: 'Aise Hi Propose Karna Pazham Pori',
           date: '06/04/2026',
           memory_title: 'The Day We Became Official',
           real_quote: "Shreee: 'In future if u ever feel like marrying me propose me like this 😭😭😭😭😭❤️❤️❤️' | Me: 'Done ❤️🫶🏻'",
-          sweet_note: 'The exact day our 06/04/26 story officially began, and I still plan on keeping that promise.',
+          sweet_note: 'Yahi woh din tha jab hamari 06/04/26 story officially shuru hui thi bby, aur mai aaj bhi woh promise yaad rakha hu.',
         },
         {
           dish_name: 'Paida Hote Hi Ice Cream Sundae',
           date: '08/04/2026',
           memory_title: 'The Non-Negotiable Ice Cream Clause',
           real_quote: "Me: 'Are u goin to stop icecreams ?' | Shreee: 'Helll nahhhhh... Also I can’t leave ice cream that was the 2nd thing I had after my birth'",
-          sweet_note: 'I learned very quickly that I can try to plan your diet all I want, but nobody comes between Iceshreem and her ice cream.',
+          sweet_note: 'Mujhe bahut jaldi samajh aa gaya tha bby ki mai jitna bhi diet plan bana lu, Iceshreem aur uski ice cream ke beech koi nhi aa sakta.',
         },
         {
           dish_name: 'Pichle Janam Ka Karma Dosa Platter',
           date: '12/04/2026',
           memory_title: 'Past-Life Country Saver',
           real_quote: "Me: 'I have decided way long back tht i will treat my wife as my world.' | Shreee: 'Man it feels like I must’ve saved an entire country in my past life and you are the reward of it😭😭😭'",
-          sweet_note: 'Hearing you say that after I opened up about my family made me feel truly seen and loved for who I want to be.',
+          sweet_note: 'Jab maine family ke baare mai open up kiya aur aapne yeh bola na bby, mujhe sach mai itna seen aur loved feel hua.',
         },
         {
           dish_name: 'Humare Yaha Sugar Nhi Hota Pizza',
           date: '08/05/2026',
           memory_title: 'The Great Sugar-Free Defense',
           real_quote: "Me: 'Tho noodles and pizza mai sugar nahi tha ?' | Shreee: 'Nhi bby humare yaha nhi hota hai🤣🤣'",
-          sweet_note: 'You have the funniest, most shameless comebacks whenever I try to play strict diet monitor.',
+          sweet_note: 'Jab bhi mai strict diet monitor banne ki koshish karta hu, aapke paas sabse funny aur shameless comebacks ready rehte hai bby.',
         },
         {
           dish_name: 'Best 2.5 Hours Wali Cold Coffee',
           date: '11/05/2026',
           memory_title: 'Our First 2.5 Hours Together',
           real_quote: "Shreee: 'Those 2.5 hrs are best of my life 😭❤️' | Me: 'But we were like we knew each other for so long'",
-          sweet_note: 'Meeting you in person for the first time erased every nervous thought in seconds—it immediately felt like home.',
+          sweet_note: 'First time in person milte hi meri saari nervousness 2 second mai gayab ho gayi thi bby — ekdum ghar jaisa feel hua.',
         },
       ],
       mains_mid: [
@@ -5641,42 +6295,42 @@ body.is-menu-screen .sound-toggle-btn {
           date: '19/06/2026',
           memory_title: 'Dropped From the Sky Like Loot',
           real_quote: "Shreee: 'Bby if I die u can find another gf bby' | Me: 'U just dropped frm sky like free fire ka loot. My bby won't die'",
-          sweet_note: 'Even on your hardest period-pain days, making you laugh through the misery is my favorite job in the world.',
+          sweet_note: 'Aapke sabse tough period-pain days mai bhi aapko hasana mera favourite job hai bby.',
         },
         {
           dish_name: 'Healthy Khaalo Bby Cheese Pizza',
           date: '23/06/2026',
           memory_title: 'Redefining Nutrition',
           real_quote: "Shreee: 'Bby pizza is healthy 😗😗' | Me: 'Yea yea bby healthy khaalo bby 🫶🏻'",
-          sweet_note: 'Watching you happily negotiate your way into a cheat meal somehow always melts my strict rules in two seconds.',
+          sweet_note: 'Aap itne cute tareeke se cheat meal ke liye negotiate karte ho bby ki mere saare strict rules 2 second mai melt ho jaate hai.',
         },
         {
           dish_name: "Auto Uncle 'Bby' Espress-Oops",
           date: '01/07/2026',
           memory_title: "Calling the Auto Uncle 'Bby'",
           real_quote: "Shreee: 'Bbyy do uk aaj I said bby to that auto uncle 🤣🤣🤣' | Me: 'Bby why would u say tht to him 😭 can't u differentiate btw me and auto driver 😭'",
-          sweet_note: "Knowing our 'bby' habit had completely taken over your daily vocabulary made me laugh all night.",
+          sweet_note: "Yeh sun ke ki hamari 'bby' bolne ki aadat aapke daily vocabulary mai aa gayi hai, mai poori raat hasa tha.",
         },
         {
           dish_name: 'Fish Tank Mai Rakhugi Fish Fry Bowl',
           date: '08/07/2026',
           memory_title: 'The Fish Tank Promise',
           real_quote: "Shreee: 'Mera bbyy ek din fish ban jayega itna fish khata hai 🤣🤣' | Me: 'wht will u do then bby' | Shreee: 'Fish tank mai rakhugi and I will take care of u 😗'",
-          sweet_note: 'Right as you were flying into Kerala to start your college chapter closer to me, you still found the cutest way to roast my diet.',
+          sweet_note: 'Kerala aake apna college chapter mere paas shuru karne ke time bhi aapne meri diet ko roast karne ka sabse cute tareeka dhoondh hi liya bby.',
         },
         {
           dish_name: 'Tum Ya Koi Nhi Comfort Dal Khichdi',
           date: '02/09/2026',
           memory_title: 'Best Friends Before Husband & Wife',
           real_quote: "Shreee: 'Our pov, opinion everything might be different but we have same end goal... For me it’s like u or none' | Me: 'Before husband and wife we are bestfrnds, partners who support each other'",
-          sweet_note: 'Talking honestly about our fears and dreams for the future showed me just how strong and real our bond has grown.',
+          sweet_note: 'Hamare fears aur future dreams ke baare mai itna honestly baat karke samajh aaya ki hamara bond kitna strong aur real ho gaya hai bby.',
         },
         {
           dish_name: 'Fake HOD Wali Spicy Masala Chai',
           date: '03/09/2026',
           memory_title: '100% Secure (Except About HOD)',
           real_quote: "Shreee: 'It is because u make me feel secure bby, aese thoughts he nhi aate hai except... Hod😞' | Me: 'Kuhod 🙄 he's fake ..apne create kiya'",
-          sweet_note: 'Hearing that I make you feel completely safe and secure—right before you teased me about HOD again—is pure us.',
+          sweet_note: 'Yeh sunna ki mere saath aapko 100% safe aur secure feel hota hai — aur phir turant HOD ka tease karna — yeh ekdum pure us hai bby.',
         },
       ],
       desserts_new: [
@@ -5685,51 +6339,51 @@ body.is-menu-screen .sound-toggle-btn {
           date: '19/09/2026',
           memory_title: 'The Lost Diamond Ring Test',
           real_quote: "Shreee: 'when u will give me diamond ring wht if I lost that ring how will u react' | Me: 'it's just object to me bby, i didn't lose ur heart na bby.'",
-          sweet_note: 'No material thing will ever come close to how precious your heart is to me.',
+          sweet_note: 'Koi bhi material cheez kabhi aapke dil jitni precious nhi ho sakti mere liye bby.',
         },
         {
           dish_name: 'Kidnapper Ka Grand Ransom Platter',
           date: '03/10/2026',
           memory_title: 'Steamed Momos & Pav Bhaji Demands',
           real_quote: "Shreee: 'We have kidnapped your girlfriend... Pav bhaji + pizza + ice cream + chole + chicken popcorn + Indrajith steam momos. Then only I will return her'",
-          sweet_note: 'Only you could turn a fake kidnapping roleplay into a six-item food order and still make me fall harder for you.',
+          sweet_note: 'Sirf aap hi ek fake kidnapping roleplay ko 6-item food order mai badal sakte ho bby, aur phir bhi mujhe aur zyada pyaar ho jaata hai.',
         },
         {
           dish_name: 'Indrajith Ki 5 Biwiyan Parfait',
           date: '02/11/2026',
           memory_title: 'The Official Wives Roll Call',
           real_quote: "Shreee: 'Wifes of Indrajith: 1. HOD, 2. Junior, 3. cartons character, 4. entertainment character' | Me: 'Wife of indrajith: 1. Dhanashree, 2. Iceshreem bby, 3. Marathi mulgi, 4. Jigglypuff bby, 5. Chottu bby'",
-          sweet_note: 'No matter how many fake rivals you invent to tease me, every single spot in my heart belongs to all versions of you.',
+          sweet_note: 'Chahe aap mujhe tease karne ke liye kitne bhi fake rivals bana lo bby, mere dil ki har jagah sirf aapke saare versions ki hai.',
         },
         {
           dish_name: "1 AM 'Mera Sab Kuch' Maggi Tart",
           date: '09/11/2026',
           memory_title: "The 1 AM 'Who Am I to You?' Talk",
           real_quote: "Me: 'Who am I in ur life, why do u need me?' | Shreee: 'u are my best friend my bf my support my home my everything... with u Im the real version of myself'",
-          sweet_note: 'Knowing that you can drop every guard and be your truest self with me is the greatest gift I have ever received.',
+          sweet_note: 'Yeh jaanna ki mere saath aap bina kisi guard ke apna real version ban sakte ho, meri life ka sabse bada gift hai bby.',
         },
         {
           dish_name: 'Pizza Vala Ring Cheesecake',
           date: '13/11/2026',
           memory_title: 'The Simple Proposal Blueprint',
           real_quote: "Shreee: 'Pizza vala ring deana bby... the proposal should be very simple only we both, after aacha khana khane k baad or after eat dessert'",
-          sweet_note: "Even our dream proposal starts with good food and ends with just the two of us—and I've saved every detail in my head.",
+          sweet_note: 'Hamara dream proposal bhi aache khane se shuru hota hai aur sirf hum dono pe khatam — maine har ek detail dimaag mai save kar li hai bby.',
         },
         {
           dish_name: 'Thoda Sa Love Shower Cupcake',
           date: '28/11/2026',
           memory_title: 'My Favorite Snack Forever',
           real_quote: "Me: 'Bby thoda sa love shower karona 😞' | Shreee: 'Mera pyaara sa bby mera cutie pie mera cupcake mera fav snack😗'",
-          sweet_note: "Even when exams are stressful and we're miles apart, one sweet text from you recharges my entire soul.",
+          sweet_note: 'Chahe exams kitne bhi stressful ho ya hum door ho, aapka ek sweet sa text meri poori soul ko recharge kar deta hai bby.',
         },
       ],
     },
     finale: {
       headline: 'Happy 23rd Birthday, Shreee',
       special_message:
-        "From that chaotic 3 AM voice note and our very first 2.5 hours at Lulu Mall, to late-night study Meets, endless food debates, and finally having you right here in Kerala, har ek chapter tumhare saath mere saal ka sabse best part raha hai.\n\nEven when you are roasting me as your Chotu, Chipkali, or Buffalo, you are still the person who pulls me out of my shell and makes every stressful day feel lighter. I love how real, caring, and fiercely yourself you are—chahe hum apna future plan kar rahe ho ya is baat pe lad rahe ho ki pizza healthy hota hai ya nhi.\n\nTurning 23 is just the beginning of everything you are going to achieve, and I am so grateful I get to cheer for you, hold your hand, and celebrate this birthday as your partner and best friend. Happy 23rd Birthday, mera pyaara sa Iceshreem bby—here's to growing together, laughing louder, and never running out of memories.\n\n— Forever yours, Indrajith",
+        "Hamare 2.5 hrs ka lulu mall date to , late night study meets, non stop yapping and iceshreem bby arriving at kerala and again non stop yapping , hamara car date, hamara 28th first night, sab best hi best reha\n\nJab bhi aap mujhe naye naye naam dhethe seenu, buffalo, chottu , motte, hod lover, chipkali, fartu bby i feel like unlocking new personality and it's like ur pulling me out of shell and vanishing my all stresses on one second. ( but hod lover and other shippings are false allegations on me 😞)\nI love how mera bby caring real and belshaali ho 🥹, chahe wo future planing ho ya kfc healthy ya unhealthy bolke lad reha ho .\n23 hona ek aarembh hai mere bacche , zaamne bahuth hi chize haazil karna reha hai mere chottu. Aap dw bby I'm so happy tht i will be with u holding ur hands and cheering as u achieve things. Happy 23rd Birthday, mera pyaara iceshreem bby. I love u so so much chotuuuu 😘😗.",
       birthday_coupon:
-        'One Unlimited Cheat-Day Café & Kochi Date (Zero Diet Police Allowed!): Redeemable for crispy homemade Kerala dosa, North Indian paneer & chicken, your favorite butterscotch ice cream, freshly baked homemade brownies, and a mandatory photobooth strip—all on my tab.',
+        'One Unlimited Cheat-Day Café & Kochi Date (Zero Diet Police Allowed!): Redeemable for podi dosa, soft idli, vada pav, pav bhaji, rotti chicken curry, unlimited ice cream, the best brownie in the city, and a mandatory photobooth strip—all on my tab.',
     },
   };
 
@@ -5784,6 +6438,9 @@ body.is-menu-screen .sound-toggle-btn {
     confettiAnimId: null,
     fireworksAnimId: null,
     fireworksResizeHandler: null,
+    lightboxIndex: 0,
+    velvetRopeActive: false,
+    velvetCurtainLifted: false,
   };
 
   // DOM References
@@ -5801,6 +6458,11 @@ body.is-menu-screen .sound-toggle-btn {
     cdSecs: document.getElementById('cdSecs'),
     countdownActive: document.getElementById('countdown-active'),
     doorsOpenState: document.getElementById('doors-open-state'),
+    velvetRopeWrap: document.getElementById('velvetRopeWrap'),
+    velvetRopeDrop: document.getElementById('velvetRopeDrop'),
+    velvetRopePull: document.getElementById('velvetRopePull'),
+    velvetTasselHandle: document.getElementById('velvetTasselHandle'),
+    velvetRopeHint: document.getElementById('velvetRopeHint'),
     teaserDishCards: document.querySelectorAll('.teaser-dish-card'),
     annoyChefBtn: document.getElementById('annoyChefBtn'),
     bellIcon: document.getElementById('bellIcon'),
@@ -5904,9 +6566,18 @@ body.is-menu-screen .sound-toggle-btn {
     wishMadePill: document.getElementById('wishMadePill'),
 
     birthdayReveal: document.getElementById('birthdayReveal'),
+    finaleLetterCard: document.getElementById('finaleLetterCard'),
+    letterCollageBg: document.getElementById('letterCollageBg'),
+    letterPeekBtn: document.getElementById('letterPeekBtn'),
     finaleHeadline: document.getElementById('finaleHeadline'),
     finaleMessage: document.getElementById('finaleMessage'),
     finaleCoupon: document.getElementById('finaleCoupon'),
+    photoLightboxModal: document.getElementById('photoLightboxModal'),
+    photoLightboxCounter: document.getElementById('photoLightboxCounter'),
+    closePhotoLightbox: document.getElementById('closePhotoLightbox'),
+    lightboxPrevBtn: document.getElementById('lightboxPrevBtn'),
+    lightboxNextBtn: document.getElementById('lightboxNextBtn'),
+    lightboxImg: document.getElementById('lightboxImg'),
     copyVoucherBtn: document.getElementById('copyVoucherBtn'),
     returnMenuAfterCandleBtn: document.getElementById('returnMenuAfterCandleBtn'),
     emberCanvas: document.getElementById('emberCanvas'),
@@ -6256,6 +6927,51 @@ body.is-menu-screen .sound-toggle-btn {
       }
     }
 
+    // 7. Velvet Curtain Lift (warm fabric swoosh + ascending golden chime)
+    function playCurtainLift() {
+      if (muted) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+
+      // Soft heavy velvet sweep whoosh
+      const swoosh = ctx.createBufferSource();
+      swoosh.buffer = getNoiseBuffer(ctx);
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.setValueAtTime(1.2, t);
+      bp.frequency.setValueAtTime(280, t);
+      bp.frequency.exponentialRampToValueAtTime(1180, t + 0.36);
+      bp.frequency.exponentialRampToValueAtTime(520, t + 0.78);
+
+      const sGain = ctx.createGain();
+      sGain.gain.setValueAtTime(0.0001, t);
+      sGain.gain.linearRampToValueAtTime(0.11, t + 0.14);
+      sGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.82);
+
+      swoosh.connect(bp);
+      bp.connect(sGain);
+      sGain.connect(ctx.destination);
+      swoosh.start(t);
+      swoosh.stop(t + 0.86);
+
+      // Celebratory antique-gold chime arpeggio
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const start = t + 0.08 + idx * 0.075;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(idx === 3 ? 0.095 : 0.068, start + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.76);
+      });
+    }
+
     return {
       unlock,
       toggleMute,
@@ -6267,6 +6983,7 @@ body.is-menu-screen .sound-toggle-btn {
       playStampThud,
       playMatchStrike,
       playFireworkPop,
+      playCurtainLift,
     };
   })();
 
@@ -6626,6 +7343,7 @@ body.is-menu-screen .sound-toggle-btn {
 
     if (target !== 'finale') {
       if (state.candleLit) setCandleMode(false);
+      closePhotoLightbox();
       stopCandleMic();
       stopCandlePhysicsLoop();
       stopMidnightFireworks();
@@ -6764,55 +7482,284 @@ body.is-menu-screen .sound-toggle-btn {
     "Oyy! Fartu Bby ko disturb mat karo bby — exam stress mai chair se ajeeb aawaz aa rahi hai! 💨📚",
   ];
 
-  function isPreviewBypassActive() {
+  function hasSavedGateUnlocked() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      return params.get('preview') === 'indrajith';
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      return Boolean(saved && (saved.gateUnlocked || saved.selectedWaiterName));
     } catch (_) {
       return false;
     }
   }
 
+  function isPreviewBypassActive() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const val = params.get('preview');
+      return val === 'seenu' || val === 'indrajith';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function dropVelvetRope() {
+    if (dom.countdownActive) dom.countdownActive.style.display = 'none';
+    if (dom.doorsOpenState) dom.doorsOpenState.classList.add('active');
+    if (dom.course23Card) dom.course23Card.classList.add('unlocked');
+    if (dom.course23Label) dom.course23Label.textContent = '✨ COURSE #23: UNLOCKED';
+    if (dom.course23Sub) dom.course23Sub.textContent = 'Velvet rope neeche kheecho bby — tumhara midnight table ready hai ✨';
+
+    if (dom.screens.countdown) {
+      dom.screens.countdown.classList.add('is-rope-ready');
+    }
+
+    if (window.scrollY > 24) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (dom.velvetRopeWrap) {
+      dom.velvetRopeWrap.classList.remove('is-lifting', 'is-dragging', 'is-dropped');
+      dom.velvetRopeWrap.classList.add('is-visible');
+      dom.velvetRopeWrap.setAttribute('aria-hidden', 'false');
+      if (dom.velvetRopePull) {
+        dom.velvetRopePull.style.transform = 'translate3d(0, 0, 0)';
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (dom.velvetRopeWrap) dom.velvetRopeWrap.classList.add('is-dropped');
+        });
+      });
+    }
+
+    SoundFX.playBell();
+    buzz([18, 28, 22]);
+  }
+
+  function liftVelvetCurtain() {
+    if (state.velvetCurtainLifted) return;
+    state.velvetCurtainLifted = true;
+    state.velvetRopeActive = false;
+
+    buzz([20, 30, 60]);
+    SoundFX.playCurtainLift();
+    launchGoldenConfetti();
+
+    const countdownEl = dom.screens.countdown;
+    const gateEl = dom.screens.gate;
+
+    // 1. Promote countdown into fixed velvet theater curtain with gold hem
+    if (countdownEl) {
+      countdownEl.classList.remove('is-dragging');
+      countdownEl.classList.add('curtain-overlay');
+    }
+    if (dom.velvetRopeWrap) {
+      dom.velvetRopeWrap.classList.remove('is-dragging');
+    }
+
+    // 2. Activate Passcode Gate cleanly underneath the curtain
+    state.currentScreen = 'gate';
+    document.body.classList.remove('teaser-embers-mode');
+    if (gateEl) {
+      gateEl.classList.add('is-active', 'is-under-curtain');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // 3. Sweep countdown curtain & velvet rope smoothly upward off-screen
+    if (countdownEl) {
+      void countdownEl.offsetWidth;
+      countdownEl.classList.add('is-lifting');
+    }
+    if (dom.velvetRopeWrap) {
+      dom.velvetRopeWrap.classList.add('is-lifting');
+    }
+
+    // 4. Crossfade BGM to café lounge & show welcome toast
+    BGM.syncToScreen();
+    showToast({
+      icon: '✨',
+      kicker: 'Doors Open · 03/12',
+      message: "Velvet rope hat gaya bby! Welcome to Iceshreem's Midnight Café ✨",
+      duration: 5000,
+    });
+
+    // 5. Clean up temporary curtain & rope layers after 1.2s lift completes
+    setTimeout(() => {
+      if (countdownEl) {
+        countdownEl.classList.remove('curtain-overlay', 'is-lifting', 'is-rope-ready', 'is-dragging', 'is-active');
+        countdownEl.style.transform = '';
+        countdownEl.style.transition = '';
+      }
+      if (dom.velvetRopeWrap) {
+        dom.velvetRopeWrap.classList.remove('is-visible', 'is-dropped', 'is-lifting', 'is-dragging');
+        dom.velvetRopeWrap.setAttribute('aria-hidden', 'true');
+      }
+      if (dom.velvetRopePull) {
+        dom.velvetRopePull.style.transform = '';
+        dom.velvetRopePull.style.transition = '';
+      }
+      if (gateEl) {
+        gateEl.classList.remove('is-under-curtain');
+      }
+      if (!state.candleLit) {
+        stopEmberCanvas();
+      }
+    }, 1200);
+  }
+
+  function bindVelvetRopePull() {
+    const handle = dom.velvetTasselHandle;
+    const pullEl = dom.velvetRopePull;
+    const wrapEl = dom.velvetRopeWrap;
+    const countdownEl = dom.screens.countdown;
+    if (!handle || !pullEl || !wrapEl) return;
+
+    let dragging = false;
+    let autoPulling = false;
+    let activePointerId = null;
+    let startY = 0;
+    let currentPull = 0;
+    let maxMovement = 0;
+
+    const triggerOneTapPull = (e) => {
+      if (autoPulling || state.velvetCurtainLifted || !state.velvetRopeActive) return;
+      autoPulling = true;
+      SoundFX.unlock();
+      BGM.onFirstGesture(e);
+      buzz(12);
+
+      wrapEl.classList.remove('is-dragging');
+      if (countdownEl) countdownEl.classList.remove('is-dragging');
+
+      pullEl.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+      pullEl.style.transform = 'translate3d(0, 100px, 0)';
+      if (countdownEl) {
+        countdownEl.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+        countdownEl.style.transform = 'translate3d(0, -15px, 0)';
+      }
+
+      setTimeout(() => {
+        autoPulling = false;
+        liftVelvetCurtain();
+      }, 280);
+    };
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (!state.velvetRopeActive || state.velvetCurtainLifted || autoPulling) return;
+      e.preventDefault();
+      SoundFX.unlock();
+      BGM.onFirstGesture(e);
+
+      dragging = true;
+      activePointerId = e.pointerId;
+      startY = e.clientY;
+      currentPull = 0;
+      maxMovement = 0;
+
+      if (handle.setPointerCapture) {
+        try {
+          handle.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+
+      wrapEl.classList.add('is-dragging');
+      pullEl.style.transition = 'none';
+      if (countdownEl) {
+        countdownEl.classList.add('is-dragging');
+        countdownEl.style.transition = 'none';
+      }
+      buzz(8);
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      const dy = e.clientY - startY;
+      maxMovement = Math.max(maxMovement, Math.abs(dy));
+
+      // Slight elastic resistance, clamped up to 140px downward
+      const pull = dy <= 0 ? 0 : Math.min(140, dy <= 72 ? dy : 72 + (dy - 72) * 0.68);
+      currentPull = pull;
+
+      pullEl.style.transform = `translate3d(0, ${pull.toFixed(1)}px, 0)`;
+      if (countdownEl) {
+        countdownEl.style.transform = `translate3d(0, -${(pull * 0.15).toFixed(1)}px, 0)`;
+      }
+
+      if (pull >= 90) {
+        dragging = false;
+        activePointerId = null;
+        if (handle.releasePointerCapture) {
+          try {
+            handle.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+        liftVelvetCurtain();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+
+      if (handle.releasePointerCapture) {
+        try {
+          handle.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+
+      // 1-Tap Fallback: if movement < 10px, auto-pull down 100px over 280ms & lift curtain
+      if (maxMovement < 10 && e.type === 'pointerup') {
+        triggerOneTapPull(e);
+        return;
+      }
+
+      // Released before 90px: spring smoothly back up
+      wrapEl.classList.remove('is-dragging');
+      pullEl.style.transition = '';
+      pullEl.style.transform = 'translate3d(0, 0, 0)';
+      if (countdownEl) {
+        countdownEl.classList.remove('is-dragging');
+        countdownEl.style.transition = '';
+        countdownEl.style.transform = 'translate3d(0, 0, 0)';
+      }
+    };
+
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+
+    // Keyboard accessibility (Enter / Space) on tassel button & tap on hint pill
+    handle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerOneTapPull(e);
+      }
+    });
+
+    if (dom.velvetRopeHint) {
+      dom.velvetRopeHint.addEventListener('click', (e) => {
+        triggerOneTapPull(e);
+      });
+    }
+  }
+
   function unlockFromCountdown(mode = 'silent') {
-    if (state.isTimerUnlocked) return;
-    state.isTimerUnlocked = true;
     if (state.countdownTimerId) {
       clearInterval(state.countdownTimerId);
       state.countdownTimerId = null;
     }
 
     if (mode === 'timer') {
-      if (dom.countdownActive) dom.countdownActive.style.display = 'none';
-      if (dom.doorsOpenState) dom.doorsOpenState.classList.add('active');
-      if (dom.course23Card) dom.course23Card.classList.add('unlocked');
-      if (dom.course23Label) dom.course23Label.textContent = '✨ COURSE #23: UNLOCKED';
-      if (dom.course23Sub) dom.course23Sub.textContent = 'Velvet rope hat gaya bby — tumhara midnight table open ho raha hai...';
-
-      buzz([30, 40, 80]);
-      launchGoldenConfetti();
-
-      setTimeout(() => {
-        enterRestoredScreenOrGate();
-        showToast({
-          icon: '✨',
-          kicker: 'Doors Open · 03/12',
-          message: "Velvet rope hat gaya bby! Welcome to Iceshreem's Midnight Café, birthday girl ✨",
-          duration: 5000,
-        });
-      }, 1500);
+      if (state.velvetRopeActive || state.velvetCurtainLifted) return;
+      state.isTimerUnlocked = true;
+      state.velvetRopeActive = true;
+      dropVelvetRope();
       return;
     }
 
+    if (state.isTimerUnlocked) return;
+    state.isTimerUnlocked = true;
     enterRestoredScreenOrGate();
-    if (mode === 'override') {
-      buzz(16);
-      showToast({
-        icon: '🗝️',
-        kicker: 'Chef Review Override',
-        message: "Entered Midnight Café preview mode. Passcode is 0312.",
-        duration: 3600,
-      });
-    }
   }
 
   function spawnBellSparks(btn) {
@@ -7010,8 +7957,19 @@ body.is-menu-screen .sound-toggle-btn {
 
     const targetMs = new Date(UNLOCK_TARGET_ISO).getTime();
 
-    if (isPreviewBypassActive() || Number.isNaN(targetMs) || Date.now() >= targetMs) {
+    if (isPreviewBypassActive()) {
       unlockFromCountdown('silent');
+      return;
+    }
+
+    if (Number.isNaN(targetMs) || Date.now() >= targetMs) {
+      if (hasSavedGateUnlocked()) {
+        unlockFromCountdown('silent');
+        return;
+      }
+      document.body.classList.add('teaser-embers-mode');
+      startEmberCanvas();
+      unlockFromCountdown('timer');
       return;
     }
 
@@ -7061,10 +8019,10 @@ body.is-menu-screen .sound-toggle-btn {
     updateClock();
     state.countdownTimerId = setInterval(updateClock, 250);
 
-    // Discreet desktop shortcut for Indrajith (Shift+U)
+    // Discreet desktop shortcut (Shift+U) to drop the Velvet Rope for testing
     document.addEventListener('keydown', (e) => {
       if (state.currentScreen === 'countdown' && e.shiftKey && e.key.toLowerCase() === 'u') {
-        unlockFromCountdown('override');
+        unlockFromCountdown('timer');
       }
     });
   }
@@ -7159,10 +8117,21 @@ body.is-menu-screen .sound-toggle-btn {
     // Physical keyboard support on Passcode Gate & Escape for Modals
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closePhotoLightbox();
         closeMemoryModal();
         closeWaiterModal();
         closeTrayModal();
         closeKissModal();
+        return;
+      }
+      if (dom.photoLightboxModal && dom.photoLightboxModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepPhotoLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepPhotoLightbox(1);
+        }
         return;
       }
       if (state.currentScreen !== 'gate') return;
@@ -8598,19 +9567,108 @@ body.is-menu-screen .sound-toggle-btn {
 
     const paragraphs = finale.special_message
       .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter(Boolean);
+      .filter((p) => p.trim().length > 0);
 
     paragraphs.forEach((para, idx) => {
+      const isLastPara = idx === paragraphs.length - 1;
+      if (isLastPara) {
+        const lines = para.split('\n');
+        const lastLine = lines[lines.length - 1];
+        if (lastLine && (lastLine.startsWith('—') || lastLine.startsWith('Forever '))) {
+          const bodyLines = lines.slice(0, -1).join('\n');
+          if (bodyLines.length > 0) {
+            const pBody = document.createElement('p');
+            pBody.textContent = bodyLines;
+            dom.finaleMessage.appendChild(pBody);
+          }
+          const pSig = document.createElement('p');
+          pSig.className = 'finale-signature';
+          pSig.textContent = lastLine;
+          dom.finaleMessage.appendChild(pSig);
+          return;
+        }
+      }
       const p = document.createElement('p');
       p.textContent = para;
-      if (idx === paragraphs.length - 1 && para.startsWith('—')) {
-        p.className = 'finale-signature';
-      }
       dom.finaleMessage.appendChild(p);
     });
 
     dom.finaleCoupon.textContent = finale.birthday_coupon;
+    renderLetterCollage();
+  }
+
+  /* ------------------------------------------------------------------------
+     Finale Ghost Photo Collage, Peek Toggle & Tap-to-Zoom Lightbox
+     ------------------------------------------------------------------------ */
+  function renderLetterCollage() {
+    if (!dom.letterCollageBg || !FINALE_PHOTOS.length) return;
+    if (dom.letterCollageBg.childElementCount === FINALE_PHOTOS.length) return;
+
+    dom.letterCollageBg.innerHTML = '';
+    const remainder = FINALE_PHOTOS.length % 3;
+
+    FINALE_PHOTOS.forEach((src, idx) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'letter-collage-tile';
+      // Keep the last row 100% edge-to-edge full with zero dark gap
+      if (idx === FINALE_PHOTOS.length - 1) {
+        if (remainder === 2) tile.classList.add('is-span-2');
+        else if (remainder === 1) tile.classList.add('is-span-3');
+      }
+      tile.setAttribute('aria-label', `View memory photo ${idx + 1} of ${FINALE_PHOTOS.length}`);
+      tile.innerHTML = `<img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" />`;
+      tile.addEventListener('click', () => {
+        if (!dom.finaleLetterCard || !dom.finaleLetterCard.classList.contains('is-peeking')) return;
+        openPhotoLightbox(idx);
+      });
+      dom.letterCollageBg.appendChild(tile);
+    });
+  }
+
+  function toggleLetterPeek() {
+    if (!dom.finaleLetterCard || !dom.letterPeekBtn) return;
+    SoundFX.playTap();
+    buzz(10);
+    const peeking = dom.finaleLetterCard.classList.toggle('is-peeking');
+    dom.letterPeekBtn.textContent = peeking ? 'Back to Letter 💌' : 'View Photos ✨';
+    dom.letterPeekBtn.setAttribute('aria-pressed', String(peeking));
+    if (dom.letterCollageBg) {
+      dom.letterCollageBg.setAttribute('aria-hidden', String(!peeking));
+    }
+  }
+
+  function updatePhotoLightbox() {
+    if (!dom.lightboxImg || !FINALE_PHOTOS.length) return;
+    const total = FINALE_PHOTOS.length;
+    const idx = ((state.lightboxIndex % total) + total) % total;
+    state.lightboxIndex = idx;
+    dom.lightboxImg.src = FINALE_PHOTOS[idx];
+    if (dom.photoLightboxCounter) {
+      dom.photoLightboxCounter.textContent = `${idx + 1} / ${total}`;
+    }
+  }
+
+  function openPhotoLightbox(index) {
+    if (!dom.photoLightboxModal || !FINALE_PHOTOS.length) return;
+    SoundFX.playTap();
+    buzz(10);
+    state.lightboxIndex = index;
+    updatePhotoLightbox();
+    dom.photoLightboxModal.classList.add('is-open');
+  }
+
+  function closePhotoLightbox() {
+    if (!dom.photoLightboxModal) return;
+    dom.photoLightboxModal.classList.remove('is-open');
+  }
+
+  function stepPhotoLightbox(delta) {
+    if (!FINALE_PHOTOS.length) return;
+    SoundFX.playTap();
+    buzz(8);
+    state.lightboxIndex += delta;
+    updatePhotoLightbox();
   }
 
   /* ------------------------------------------------------------------------
@@ -9402,6 +10460,54 @@ body.is-menu-screen .sound-toggle-btn {
     window.addEventListener('pointerup', endHoldBlow);
 
     dom.copyVoucherBtn.addEventListener('click', copyVoucherText);
+
+    if (dom.letterPeekBtn) {
+      dom.letterPeekBtn.addEventListener('click', toggleLetterPeek);
+    }
+    if (dom.closePhotoLightbox) {
+      dom.closePhotoLightbox.addEventListener('click', closePhotoLightbox);
+    }
+    if (dom.lightboxPrevBtn) {
+      dom.lightboxPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepPhotoLightbox(-1);
+      });
+    }
+    if (dom.lightboxNextBtn) {
+      dom.lightboxNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepPhotoLightbox(1);
+      });
+    }
+    if (dom.photoLightboxModal) {
+      dom.photoLightboxModal.addEventListener('click', (e) => {
+        if (e.target === dom.photoLightboxModal) closePhotoLightbox();
+      });
+
+      // Touch swipe left/right inside lightbox
+      let touchStartX = 0;
+      dom.photoLightboxModal.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        },
+        { passive: true }
+      );
+      dom.photoLightboxModal.addEventListener(
+        'touchend',
+        (e) => {
+          if (!touchStartX || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = 0;
+          if (Math.abs(dx) > 42) {
+            stepPhotoLightbox(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    bindVelvetRopePull();
 
     if (dom.soundToggleBtn) {
       SoundFX.syncButtonUI();
