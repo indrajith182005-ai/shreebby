@@ -7503,6 +7503,15 @@ body.is-menu-screen .sound-toggle-btn {
     }
   }
 
+  function isRopePreviewActive() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('preview') === 'rope';
+    } catch (_) {
+      return false;
+    }
+  }
+
   function dropVelvetRope() {
     if (dom.countdownActive) dom.countdownActive.style.display = 'none';
     if (dom.doorsOpenState) dom.doorsOpenState.classList.add('active');
@@ -7956,6 +7965,13 @@ body.is-menu-screen .sound-toggle-btn {
     bindOpeningSoonInteractions();
 
     const targetMs = new Date(UNLOCK_TARGET_ISO).getTime();
+
+    if (isRopePreviewActive()) {
+      document.body.classList.add('teaser-embers-mode');
+      startEmberCanvas();
+      setTimeout(() => unlockFromCountdown('timer'), 250);
+      return;
+    }
 
     if (isPreviewBypassActive()) {
       unlockFromCountdown('silent');
